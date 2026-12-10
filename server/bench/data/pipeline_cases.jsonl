@@ -1,0 +1,20 @@
+{"id": "th01", "lang": "th", "voice": "Kanya", "text": "ปวดหัวมากี่วันแล้วคะ", "use": "A.2.2 คลินิก"}
+{"id": "th02", "lang": "th", "voice": "Kanya", "text": "กินยานี้หลังอาหารวันละสามครั้ง ถ้ามีอาการแพ้ให้หยุดยาทันที", "use": "A.2.2 คลินิก"}
+{"id": "th03", "lang": "th", "voice": "Kanya", "text": "ขอบคุณค่ะ จะเริ่มที่จังหวัดไหนก่อนคะ", "use": "B.2.2 สัมมนา"}
+{"id": "th04", "lang": "th", "voice": "Kanya", "text": "บริษัทของเราอยากหาพาร์ทเนอร์ในประเทศไทยที่เข้าใจตลาดท้องถิ่นและมีเครือข่ายร้านค้าอยู่แล้ว", "use": "B.2.2 สัมมนา"}
+{"id": "th05", "lang": "th", "voice": "Kanya", "text": "พระเจ้าทรงรักเราแม้ในวันที่เรารู้สึกว่าตัวเองไม่มีค่าอะไรเลย", "use": "B.3.1 เทศน์"}
+{"id": "zh01", "lang": "zh", "voice": "Tingting", "text": "今天想跟大家分享我们在泰国的发展计划。", "use": "B.2.1 สัมมนา"}
+{"id": "zh02", "lang": "zh", "voice": "Tingting", "text": "请问你们的产品在泰国有代理商吗？", "use": "B.2.1 สัมมนา"}
+{"id": "zh03", "lang": "zh", "voice": "Tingting", "text": "很多时候我们以为自己是孤单一人，其实不是。", "use": "B.3.2 เทศน์"}
+{"id": "zh04", "lang": "zh", "voice": "Tingting", "text": "我们希望明年能在清迈和普吉开两家新店，同时找到可靠的本地合作伙伴。", "use": "B.2.1 สัมมนา"}
+{"id": "zh05", "lang": "zh", "voice": "Tingting", "text": "到我说的很累，他都没什么意见，他的意见只是他答应要帮我做。", "use": "B.2.1 สัมมนา (Jelly zh01)"}
+{"id": "kf07", "lang": "kf", "voice": "Tingting", "text": "俺这两天浑身不得劲，头可晕。", "use": "A.1 / A.2.1 คลินิก"}
+{"id": "kf08", "lang": "kf", "voice": "Tingting", "text": "夜儿个黑了肚子疼得木法睡。", "use": "A.1 / A.2.1 คลินิก"}
+{"id": "kf09", "lang": "kf", "voice": "Tingting", "text": "恁给俺开点药中不中？", "use": "A.1 / A.2.1 คลินิก"}
+{"id": "kf10", "lang": "kf", "voice": "Tingting", "text": "这药一天吃几回？晌午吃不吃？", "use": "A.1 / A.2.1 คลินิก"}
+{"id": "kf01", "lang": "kf", "voice": "Tingting", "text": "恁几个弄啥哩？", "use": "A.1 / A.2.1"}
+{"id": "yue01", "lang": "yue", "voice": "Sinji", "text": "你食咗饭未呀", "use": "B.1"}
+{"id": "yue03", "lang": "yue", "voice": "Sinji", "text": "点解你今日唔返工呀", "use": "B.1"}
+{"id": "yue04", "lang": "yue", "voice": "Sinji", "text": "呢个系乜嘢嚟㗎", "use": "B.1"}
+{"id": "yue05", "lang": "yue", "voice": "Sinji", "text": "我哋一齐去饮茶啦", "use": "B.1"}
+{"id": "yue06", "lang": "yue", "voice": "Sinji", "text": "唔该晒你，真系好多谢", "use": "B.1"}

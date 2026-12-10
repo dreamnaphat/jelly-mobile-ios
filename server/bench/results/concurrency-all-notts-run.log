@@ -1,0 +1,10 @@
+[mem] before load: {'wired_gb': 4.4, 'free_gb': 33.6, 'swap_used_gb': 3.9}  need ~37 GB
+[load] all workers ready in 2.4s  mem {'wired_gb': 4.9, 'free_gb': 9.3, 'swap_used_gb': 3.9}
+[scenario all] 67 requests over 90s = 0.75 per second
+th_workers=0 A.2 clinic     n= 17  text 0.58/1.35/1.48 (last third 0.50)
+th_workers=0 B.1 cantonese  n= 12  text 0.52/0.77/0.92 (last third 0.62)
+th_workers=0 B.2 seminar    n= 16  text 0.62/1.21/1.53 (last third 0.62)
+th_workers=0 B.3.2 sermon   n= 22  text 0.52/1.29/1.43 (last third 0.57)
+th_workers=0 all            n= 67  text 0.56/1.26/1.53 (last third 0.58)
+
+[saved] /Users/dream2/projects/jelly-mobile/server/bench/results/concurrency-qwen3.6-35b-a3b-4bit-all-notts-20261127-185932.json

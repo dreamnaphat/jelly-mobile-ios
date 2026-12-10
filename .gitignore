@@ -1,0 +1,9 @@
+.DS_Store
+server/.venv/
+server/.netbench_token
+__pycache__/
+*.pyc
+server/.venv-tts/
+server/bench/results/f5_worker.log
+server/bench/results/tts_out/
+server/bench/data/audio/

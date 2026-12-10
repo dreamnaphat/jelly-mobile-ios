@@ -1,0 +1,13 @@
+[mem] before load: {'wired_gb': 4.2, 'free_gb': 25.2, 'swap_used_gb': 3.9}  need ~43 GB
+[transformers] You are using a model of type `qwen3_tts` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[load] all workers ready in 9.0s  mem {'wired_gb': 8.5, 'free_gb': 0.1, 'swap_used_gb': 3.9}
+[scenario all] 11 requests over 12s = 0.92 per second
+th_workers=1 A.2 clinic     n=  2  text 0.84/1.25/1.25 (last third 0.42)  voice 2.51/2.94/2.94 (last third 2.07)
+th_workers=1 B.1 cantonese  n=  2  text 0.49/0.70/0.70 (last third 0.29)  voice 0.90/0.92/0.92 (last third 0.92)
+th_workers=1 B.2 seminar    n=  3  text 0.55/1.57/1.57 (last third 0.55)  voice 2.21/3.54/3.54 (last third 2.21)
+th_workers=1 B.3.2 sermon   n=  4  text 1.22/1.29/1.29 (last third 0.82)  voice 2.40/2.60/2.60 (last third 1.93)
+th_workers=1 all            n= 11  text 0.70/1.29/1.57 (last third 0.45)  voice 2.21/2.94/3.54 (last third 1.74)
+  Initialized encoder codebooks
+Loaded speech tokenizer from /Users/dream2/projects/jelly/models/qwen3-tts-0.6b-base-4bit/speech_tokenizer
+
+[saved] /Users/dream2/projects/jelly-mobile/server/bench/results/concurrency-qwen3.6-35b-a3b-4bit-all-20261127-185559.json

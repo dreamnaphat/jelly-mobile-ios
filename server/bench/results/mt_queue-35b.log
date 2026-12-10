@@ -1,0 +1,15 @@
+[mem] before load: {'wired_gb': 4.2, 'free_gb': 67.1, 'swap_used_gb': 22.5}  need ~28 GB
+⚠️  swap ถูกใช้ไปแล้ว 22 GB — เครื่องเคยล้นความจำมาก่อน ถ้าช้าให้รีสตาร์ทเครื่องหนึ่งครั้งเพื่อล้าง
+[load] qwen3.6-35b-a3b-4bit in 2.2s  mem {'wired_gb': 4.5, 'free_gb': 30.6, 'swap_used_gb': 22.5}
+[warm] alone: p50 4.18s  max 6.17s  quality 15/15
+[N= 1 serial] total p50  0.32s  p95  0.40s  max  0.42s | ttft p50  0.23s |   43.5 tok/s | ok 15/15 same 15/15 | wired 23.4→22.6 GB
+[N= 1 batch ] total p50  0.24s  p95  0.33s  max  0.34s | ttft p50  0.15s |   54.4 tok/s | ok 15/15 same 15/15 | wired 22.6→22.7 GB
+[N= 2 serial] total p50  0.45s  p95  0.74s  max  0.80s | ttft p50  0.34s |   44.8 tok/s | ok 16/16 same 16/16 | wired 22.7→22.6 GB
+[N= 2 batch ] total p50  0.33s  p95  0.44s  max  0.48s | ttft p50  0.20s |   74.4 tok/s | ok 15/16 same 9/16 | wired 22.6→22.8 GB
+[N= 4 serial] total p50  0.83s  p95  1.29s  max  1.40s | ttft p50  0.69s |   44.1 tok/s | ok 16/16 same 16/16 | wired 22.8→22.8 GB
+[N= 4 batch ] total p50  0.44s  p95  0.56s  max  0.58s | ttft p50  0.30s |   99.8 tok/s | ok 16/16 same 11/16 | wired 22.8→23.4 GB
+[N= 8 serial] total p50  1.50s  p95  2.53s  max  2.71s | ttft p50  1.37s |   42.8 tok/s | ok 24/24 same 24/24 | wired 23.4→22.6 GB
+[N= 8 batch ] total p50  0.73s  p95  0.88s  max  0.90s | ttft p50  0.52s |  117.4 tok/s | ok 23/24 same 15/24 | wired 22.6→25.0 GB
+[N=10 serial] total p50  1.86s  p95  3.21s  max  3.36s | ttft p50  1.74s |   41.2 tok/s | ok 30/30 same 30/30 | wired 25.0→22.6 GB
+[N=10 batch ] total p50  0.87s  p95  1.04s  max  1.06s | ttft p50  0.65s |  118.8 tok/s | ok 30/30 same 21/30 | wired 22.6→25.5 GB
+[done] /Users/dream2/projects/jelly-mobile/server/bench/results/mt_queue-qwen3.6-35b-a3b-4bit-20261120-161728.json  mem {'wired_gb': 25.5, 'free_gb': 27.4, 'swap_used_gb': 22.5}

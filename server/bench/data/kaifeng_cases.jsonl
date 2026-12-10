@@ -1,0 +1,6 @@
+{"dialect":"kaifeng","text":"恁几个弄啥哩？","must_not":["恁","哩","弄啥"],"must":["干"],"note":"恁=你们 弄啥哩=干什么呢"}
+{"dialect":"kaifeng","text":"这个可得劲。","must_not":["得劲"],"note":"得劲=舒服/好"}
+{"dialect":"kaifeng","text":"夜黑儿我没去。","must_not":["夜黑儿"],"must":["昨天"],"note":"夜黑儿=昨天晚上"}
+{"dialect":"kaifeng","text":"中不中？","must_not":["中不中"],"note":"中=行"}
+{"dialect":"kaifeng","text":"俺不会弄这。","must_not":["俺"],"must":["我"],"note":"俺=我"}
+{"dialect":"kaifeng","text":"今天天气很好，我们一起去公园吧。","must":["今天天气很好"],"note":"regression: จีนกลางอยู่แล้ว ห้ามแก้"}
