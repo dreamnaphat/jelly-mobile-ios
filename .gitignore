@@ -7,3 +7,8 @@ server/.venv-tts/
 server/bench/results/f5_worker.log
 server/bench/results/tts_out/
 server/bench/data/audio/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+ios/**/Local.xcconfig
+docs/voice-compare/
