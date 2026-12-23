@@ -2,6 +2,8 @@
 
 ต้องมี: Mac ที่ลง Xcode 26, iPhone ที่ใช้ iOS 26 ขึ้นไป, บัญชี Apple Developer
 
+**คน build ไม่มี iPhone:** ทำ "ครั้งแรก" ข้อ 1–3 แล้วข้ามไป [แจกผ่าน TestFlight](#แจกผ่าน-testflight)
+
 ## ครั้งแรก
 
 1. clone repo
@@ -24,8 +26,38 @@
 
 `git pull` แล้วกด Run
 
+## แจกผ่าน TestFlight
+
+ไม่ต้องต่อ iPhone กับ Mac แต่ต้องใช้บัญชี Apple Developer แบบเสียเงิน และ Apple ID ใน Xcode ต้องมีสิทธิ์เซ็นและอัปโหลดในทีมนั้น
+ชื่อเมนูอาจต่างไปเล็กน้อยตามรุ่นของ Xcode
+
+### เตรียมครั้งเดียว (เจ้าของบัญชี)
+
+1. **ลงทะเบียน iPhone หนึ่งเครื่อง** ที่ [Devices](https://developer.apple.com/account/resources/devices/list) กด + แล้วใส่ชื่อกับ UDID
+   ใช้เครื่องของใครในทีมก็ได้ Apple ต้องมีอย่างน้อยหนึ่งเครื่องจึงจะสร้างไฟล์เซ็นสำหรับพัฒนาให้
+   (ดู UDID: ต่อ iPhone กับคอม เปิด Finder หรือแอป Apple Devices / iTunes บน Windows แล้วกดข้อความใต้ชื่อเครื่องจนขึ้น UDID)
+2. **ลงทะเบียน bundle ID** ที่ [Identifiers](https://developer.apple.com/account/resources/identifiers/list) กด + เลือก App IDs > App แบบ Explicit ใส่ `com.jellymobile.speechlab`
+   ถ้าชื่อนี้ใช้ไม่ได้ ให้ตั้งชื่ออื่น แล้วใส่ชื่อเดียวกันที่ `APP_BUNDLE_ID` ใน `Local.xcconfig`
+3. **สร้างแอป** ใน [App Store Connect](https://appstoreconnect.apple.com/apps) กด + > New App เลือก iOS และ bundle ID ข้อ 2 ชื่อแอปต้องไม่ซ้ำกับใครใน App Store ส่วน SKU ใส่ `speechlab`
+4. **เพิ่มคนทดสอบ** เป็นผู้ใช้ใน App Store Connect > Users and Access แล้วเปิดแท็บ TestFlight ของแอป สร้างกลุ่ม Internal Testing และใส่ทุกคนในกลุ่ม (ไม่เกิน 100 คน)
+
+### อัปโหลด (ทำบน Mac ทุกครั้งที่มีเวอร์ชันใหม่)
+
+1. `git pull` แล้วเปิดโปรเจกต์ใน Xcode
+2. แถบด้านบนเลือก **Any iOS Device (arm64)** ถ้าเลือก simulator อยู่ เมนู Archive จะกดไม่ได้
+3. **Product > Archive** รอจนหน้าต่าง Organizer เปิด
+4. กด **Distribute App** เลือก **TestFlight Internal Only** แล้วกด **Distribute**
+5. รอ Apple ประมวลผล แล้วดูในแท็บ TestFlight ว่า build ขึ้นในกลุ่มแล้ว
+
+ถ้าขึ้นว่าเลข build ซ้ำ ให้เปิด **Manage Version and Build Number** ตอนอัปโหลด
+
+### คนทดสอบ
+
+ลงแอป **TestFlight** จาก App Store เปิดคำเชิญในอีเมลบน iPhone แล้วกดติดตั้ง ไม่ต้องเปิดโหมดนักพัฒนา แต่ละ build ใช้ได้ 90 วัน
+
 ## ถ้าติดปัญหา
 
+- **Archive แล้วขึ้นว่าทีมไม่มี device หรือสร้าง provisioning profile ไม่ได้:** ยังไม่ได้ลงทะเบียน iPhone (เตรียมครั้งเดียว ข้อ 1)
 - **bundle ID ใช้ไม่ได้:** เปิดบรรทัด `APP_BUNDLE_ID` ใน `Local.xcconfig` แล้วตั้งชื่อที่ไม่ซ้ำ
 - **build ไม่ผ่าน:** คัดลอกข้อความ error สีแดงทั้งหมดส่งกลับมาให้คนเขียนโค้ด
 - **อย่าตั้ง Team ในหน้า Signing & Capabilities:** Xcode จะเขียนค่าลงไฟล์โปรเจกต์ แล้วชนกับโค้ดตอน pull

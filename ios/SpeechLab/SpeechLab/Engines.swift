@@ -31,17 +31,27 @@ protocol Recognizer: AnyObject, Sendable {
 
 /// Owns AVAudioEngine. The tap runs on an audio thread, so nothing here is MainActor.
 final class Mic: @unchecked Sendable {
-    private let engine = AVAudioEngine()
+    private var engine = AVAudioEngine()
     private let lock = NSLock()
     private var sink: Recognizer?
     private(set) var seconds: Double = 0
 
     var inputFormat: AVAudioFormat { engine.inputNode.outputFormat(forBus: 0) }
 
-    func start(into recognizer: Recognizer) throws {
+    /// Call before reading `inputFormat`: until the session can record, the input
+    /// node may report 0 Hz, and installing a tap with that format crashes. A new
+    /// engine each take, because the voice tab changes the session category.
+    func activate() throws {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP])
         try session.setActive(true)
+        engine = AVAudioEngine()
+        guard inputFormat.sampleRate > 0, inputFormat.channelCount > 0 else {
+            throw LabError.unsupported("ไมค์ไม่พร้อม ตรวจว่าอนุญาตให้แอปใช้ไมค์แล้ว")
+        }
+    }
+
+    func start(into recognizer: Recognizer) throws {
         lock.withLock { sink = recognizer; seconds = 0 }
         let input = engine.inputNode
         let format = input.outputFormat(forBus: 0)

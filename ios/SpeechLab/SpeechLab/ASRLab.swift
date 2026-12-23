@@ -86,6 +86,7 @@ final class ASRLab {
             defer { busy = false }
             do {
                 await requestPermissions()
+                try mic.activate()
                 let rec: Recognizer
                 if engine == .sfOnDevice {
                     rec = try SFRecognizer(locale: locale)
