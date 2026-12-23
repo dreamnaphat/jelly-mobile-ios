@@ -12,3 +12,4 @@ xcuserdata/
 DerivedData/
 ios/**/Local.xcconfig
 docs/voice-compare/
+server/data/

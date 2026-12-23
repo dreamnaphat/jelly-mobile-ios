@@ -4,16 +4,23 @@ version = "0.1.0"
 description = "Server for the Jelly Mobile iOS app: ASR, Kaifeng normalization and MT on the home M5 Max"
 requires-python = ">=3.12,<3.13"
 # Pinned to the versions Jelly (/Users/dream2/projects/jelly) already measured on this Mac.
+# The model packages install on the Mac only; the API and its tests also run on Windows.
 dependencies = [
-    "mlx==0.32.0",
-    "mlx-lm==0.31.3",
-    "transformers==5.12.1",
-    "tokenizers>=0.22,<0.23",  # pin taken from Jelly docs/benchmarks.md
-    "mlx-audio==0.4.5",
-    "soundfile==0.14.0",
+    "mlx==0.32.0; sys_platform == 'darwin'",
+    "mlx-lm==0.31.3; sys_platform == 'darwin'",
+    "transformers==5.12.1; sys_platform == 'darwin'",
+    "tokenizers>=0.22,<0.23; sys_platform == 'darwin'",  # pin taken from Jelly docs/benchmarks.md
+    "mlx-audio==0.4.5; sys_platform == 'darwin'",
+    "soundfile==0.14.0; sys_platform == 'darwin'",
     "fastapi==0.141.1",
     "uvicorn[standard]==0.52.0",
 ]
+
+[project.scripts]
+jelly-server = "jelly_mobile.__main__:main"
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
 
 [build-system]
 requires = ["hatchling"]
