@@ -82,12 +82,12 @@ Jelly ไม่ได้รัน, Ollama และ `mlx_lm.server` ของ us
 ผลบนเครื่องเดียวกัน (loopback, Node 24) ใช้ยืนยันว่าตัววัดทำงานครบเท่านั้น: ข้อความ 0.2 ms, ส่งเสียง 3 วิ 0.5 ms, รับเสียงชิ้นแรก 0.3 ms
 
 **ทางออกเน็ต (24 พ.ย.):** ผู้ใช้เลือก Cloudflare quick tunnel ชั่วคราว (`cloudflared tunnel --url`
-ใช้ config เปล่าแยกไว้ ไม่ได้แตะ `~/.cloudflared/config.yml` ของ `lpr`) URL เปลี่ยนทุกครั้งที่เปิดใหม่
+ใช้ config เปล่าแยกไว้ ไม่ได้แตะ config ของ tunnel ประจำเครื่อง) URL เปลี่ยนทุกครั้งที่เปิดใหม่
 เช็คแล้วว่าทุกเส้นทางผ่าน tunnel ถ้าไม่มี token ได้ 401 และ WebSocket ถูกปฏิเสธ
 
-**ข้อควรรู้เรื่อง quick tunnel:** ฝั่งผู้ใช้เข้า Cloudflare ที่กรุงเทพ (BKK) แต่ quick tunnel ต่อจากแมคไปที่สิงคโปร์ (`sin23`)
-ข้อมูลจึงวิ่ง กรุงเทพ → สิงคโปร์ → แมค → สิงคโปร์ → กรุงเทพ ส่วน tunnel `lpr` ตัวจริงต่อที่ `bkk08` 2 สาย กับ `sin` 2 สาย
-ตัวเลขผ่าน quick tunnel จึงน่าจะสูงกว่าตอนใช้งานจริงผ่าน `lpr` ราว ~50–60 ms (ประมาณจากระยะทาง ยังไม่ได้วัด)
+**ข้อควรรู้เรื่อง quick tunnel:** ฝั่งผู้ใช้เข้า Cloudflare ที่กรุงเทพ (BKK) แต่ quick tunnel ต่อจากแมคไปที่สิงคโปร์
+ข้อมูลจึงวิ่ง กรุงเทพ → สิงคโปร์ → แมค → สิงคโปร์ → กรุงเทพ ส่วน tunnel ประจำเครื่องต่อทั้งกรุงเทพและสิงคโปร์
+ตัวเลขผ่าน quick tunnel จึงน่าจะสูงกว่าตอนใช้งานจริงผ่าน tunnel ประจำเครื่องราว ~50–60 ms (ประมาณจากระยะทาง ยังไม่ได้วัด)
 
 | เครือข่าย | ข้อความ p50 | เสียง 3 วิหลังปล่อย p50 | เสียง 10 วิหลังปล่อย p50 | สตรีม p50 | รับเสียงชิ้นแรก p50 |
 |---|---:|---:|---:|---:|---:|
@@ -337,7 +337,7 @@ uv run python bench/concurrency.py --no-tts --levels 1,2,4,6,8 --rounds 6
 uv run python bench/concurrency.py --scenario all --duration 90 --th-workers 1
 uv run python bench/concurrency.py --scenario all --duration 90 --no-tts
 uv run python bench/netbench.py          # พิมพ์ URL ที่มี token ให้เปิดจาก iPhone
-# 4G: quick tunnel ชั่วคราว ใช้ config เปล่า เพื่อไม่ให้ไปอ่าน ~/.cloudflared/config.yml ของ lpr
+# 4G: quick tunnel ชั่วคราว ใช้ config เปล่า เพื่อไม่ให้ไปอ่าน config ของ tunnel ประจำเครื่อง
 cloudflared --config /path/to/empty.yml tunnel --no-autoupdate --url http://127.0.0.1:8790
 # ทดสอบหน้าเว็บโดยไม่ต้องมีเบราว์เซอร์ (และวัดค่าฐานจากแมค)
 NET=mac-via-cloudflare node bench/netbench_headless.mjs bench/netbench.html "$(cat .netbench_token)" https://<tunnel>

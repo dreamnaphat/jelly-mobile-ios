@@ -15,3 +15,4 @@ docs/voice-compare/
 server/data/
 server/.venv-newtts/
 server/models/
+docs/private/

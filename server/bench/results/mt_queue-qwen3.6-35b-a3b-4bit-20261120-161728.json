@@ -2,7 +2,7 @@
  "model": "qwen3.6-35b-a3b-4bit",
  "model_gb": 19.02614952903241,
  "load_s": 2.1623333748430014,
- "host": "192.168.0.237",
+ "host": "m5max",
  "mlx": "0.32.0",
  "mem_before_load": {
   "wired_gb": 4.2,

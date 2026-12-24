@@ -2,7 +2,7 @@
  "model": "qwen3.5-9b-8bit",
  "model_gb": 9.735532345250249,
  "load_s": 1.3990937918424606,
- "host": "192.168.0.237",
+ "host": "m5max",
  "mlx": "0.32.0",
  "mem_before_load": {
   "wired_gb": 4.2,
