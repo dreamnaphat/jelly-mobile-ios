@@ -6,6 +6,7 @@ ASGI and denies by default, so a new route is protected without remembering to.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import logging
 import time
@@ -13,13 +14,14 @@ from collections import Counter
 from typing import Callable
 
 from fastapi import FastAPI, HTTPException, Request, WebSocket
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
 from .engine import SAMPLE_RATE, EngineError
 from .line_login import LineRejected, LineUnavailable
 from .modes import MODES, messages_for, modes_for
 from .store import Member, Store, StoreError
+from .tts import VoiceError, Voices
 
 log = logging.getLogger("jelly_mobile")
 
@@ -30,6 +32,9 @@ MIN_AUDIO_S = 0.2                      # an accidental tap
 MAX_TEXT = 2_000
 MAX_WAITING = 4                        # finished utterances queued on one connection
 MAX_CONNECTIONS = 3                    # per member; B.2 opens one per microphone
+
+MAX_TTS_TEXT = 500
+MAX_SPEAKING = 3                       # per member
 
 # (id_token) -> (LINE user id, name)
 Verifier = Callable[[str], tuple[str, str]]
@@ -84,10 +89,19 @@ def _admin(request: Request) -> Member:
     return member
 
 
-def create_app(store: Store, engine, verify_line: Verifier | None = None):
+def create_app(store: Store, engine, verify_line: Verifier | None = None, voices: Voices | None = None):
     """`verify_line` is None until the LINE channel exists: LINE login answers 503."""
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    @contextlib.asynccontextmanager
+    async def lifespan(_):
+        loading = asyncio.create_task(voices.start()) if voices else None
+        yield
+        if voices:
+            loading.cancel()
+            voices.stop()
+
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     connections: Counter[int] = Counter()
+    speaking: Counter[int] = Counter()
 
     @app.exception_handler(StoreError)
     async def store_error(_: Request, e: StoreError):
@@ -96,7 +110,7 @@ def create_app(store: Store, engine, verify_line: Verifier | None = None):
 
     @app.get("/healthz")
     async def healthz():
-        return JSONResponse({"engine": engine.status}, 200 if engine.status == "ready" else 503)
+        return JSONResponse({"engine": engine.status}, 200 if engine.status in ("ready", "off") else 503)
 
     @app.post("/v1/auth/line")
     async def auth_line(request: Request):
@@ -138,6 +152,50 @@ def create_app(store: Store, engine, verify_line: Verifier | None = None):
         if not store.remove_member(member_id):
             raise HTTPException(404)
         return {"removed": member_id}
+
+    @app.get("/v1/voices")
+    async def list_voices():
+        return voices.list() if voices else []
+
+    @app.post("/v1/tts")
+    async def tts(request: Request):
+        member: Member = request.scope["jm_member"]
+        body = await _json_body(request)
+        text, voice = body.get("text"), voices.get(body.get("voice")) if voices else None
+        if voice is None:
+            raise HTTPException(404, "ไม่มีเสียงนี้")
+        if not isinstance(text, str) or not text.strip() or len(text) > MAX_TTS_TEXT:
+            raise HTTPException(400, f"ข้อความต้องยาว 1-{MAX_TTS_TEXT} ตัวอักษร")
+        if speaking[member.id] >= MAX_SPEAKING:
+            raise HTTPException(429, "กำลังสร้างเสียงอยู่หลายประโยค รอสักครู่")
+
+        async def audio():
+            speaking[member.id] += 1
+            try:
+                async with contextlib.aclosing(voice.speak(text.strip())) as chunks:
+                    async for chunk in chunks:
+                        yield chunk
+            finally:
+                speaking[member.id] -= 1
+
+        stream = audio()
+        try:
+            first = await anext(stream)          # so a failure is still an HTTP error
+        except (VoiceError, StopAsyncIteration):
+            raise HTTPException(503, "สร้างเสียงไม่สำเร็จ")
+
+        async def rest():
+            async with contextlib.aclosing(stream):
+                yield first
+                try:
+                    async for chunk in stream:
+                        yield chunk
+                except VoiceError:
+                    log.warning("voice stopped halfway: %s", voice.voice.id)
+                    raise
+
+        return StreamingResponse(rest(), media_type="application/octet-stream",
+                                 headers={"X-Sample-Rate": str(voice.sr), "Cache-Control": "no-store"})
 
     @app.websocket("/v1/session")
     async def session(sock: WebSocket):

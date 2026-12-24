@@ -15,9 +15,25 @@
 | `POST /v1/invites` (ผู้ดูแล) | `{page: "A" / "B" / "admin"}` | `{code, page, expires_at}` |
 | `GET /v1/members` (ผู้ดูแล) | | `[{id, name, page}]` |
 | `DELETE /v1/members/{id}` (ผู้ดูแล) | | `{removed}` |
+| `GET /v1/voices` | | `[{id, name, lang, ready}]` |
+| `POST /v1/tts` | `{voice, text}` (ไม่เกิน 500 ตัวอักษร) | เสียง (ดูหัวข้อ "เสียงพูด") |
 
 สมาชิกไม่เกิน 10 คน · รหัสเชิญใช้ได้ครั้งเดียวใน 7 วัน · token อยู่ได้ 90 วัน · ลบสมาชิกแล้ว token ใช้ไม่ได้ทันที
 (7 วัน, 90 วัน และหน้าผู้ดูแลเป็นค่าที่สมมติไว้ ผู้ใช้ยังไม่ได้ยืนยัน)
+
+## เสียงพูด
+
+`POST /v1/tts` ตอบเป็น PCM16 little-endian mono ส่งทีละช่วงระหว่างที่สร้าง อัตราสุ่มอยู่ใน header `X-Sample-Rate` (แต่ละเสียงไม่เท่ากัน)
+ผิดพลาดก่อนเริ่มเสียง: 400 ข้อความ · 404 ไม่มีเสียงนี้ · 429 คนเดียวสั่งเกิน 3 ประโยคพร้อมกัน · 503 สร้างไม่สำเร็จ ถ้าพังกลางทางการเชื่อมต่อจะขาด
+
+| id | โมเดล | Python ที่ใช้ |
+|---|---|---|
+| `th-zonos` | ZONOS3-Mini | `server/.venv-newtts` |
+| `th-f5` | F5 / JaiTTS | `server/.venv-tts` |
+| `zh-qwen` | Qwen3-TTS-0.6B | `server/.venv-newtts` |
+
+แต่ละเสียงรันแยกโปรเซส (`tts_worker.py`) เสียงที่ไฟล์ไม่ครบจะถูกข้ามพร้อมแจ้งตอนเปิด ถ้าโปรเซสตายจะเปิดใหม่เองเมื่อมีคำขอถัดไป
+`/v1/session` ยังไม่ส่งเสียงกลับเอง ให้แอปเรียก `/v1/tts` ด้วยข้อความใน `done`
 
 ## WebSocket `/v1/session`
 
@@ -45,7 +61,6 @@
 - ต่อพร้อมกันได้คนละ 3 เส้น B.2 ให้เปิดเส้นละไมค์
 - แต่ละเส้นมีงานในคิวโมเดลได้ทีละ 1 ประโยค คนที่ส่งรัวจึงไม่บังคิวคนอื่น
 - B.3 ใช้ได้เมื่อแอปตัดประโยคส่งมาเอง ตัวตัดประโยคต่อเนื่องเป็นงานเฟส 4 ยังไม่มี
-- ยังไม่ส่งเสียงพูดกลับ รอผู้ใช้ตัดสินว่าสร้างเสียงที่ไหน (PLAN.md ข้อ 5 ข้อ 2)
 - ไม่บันทึกเสียงหรือข้อความลง log ไฟล์เสียงชั่วคราวถูกลบหลังถอดเสร็จ
 
 ## รัน
@@ -54,6 +69,7 @@
 cd server
 uv run jelly-server serve                    # โมเดลจริง (แมค) ที่ 127.0.0.1:8791
 uv run jelly-server serve --fake             # โมเดลจำลอง (รันบน Windows ได้)
+uv run jelly-server serve --voices-only      # เฉพาะเสียงพูด ไม่โหลดโมเดลถอดเสียง/แปล
 uv run jelly-server add-member ชื่อ admin     # เพิ่มสมาชิกโดยไม่ผ่าน LINE แล้วพิมพ์ token
 uv run jelly-server invite A                 # สร้างรหัสเชิญ
 JM_TOKEN=<token> uv run python scripts/try_session.py A.1 clip.wav
@@ -63,6 +79,15 @@ uv run pytest
 | ตัวแปร | ค่าเริ่มต้น |
 |---|---|
 | `JM_LINE_CHANNEL_ID` | ไม่มี (ปิด LINE Login ไว้) |
+| `JM_TH_REF`, `JM_TH_REF_TEXT`, `JM_ZH_REF`, `JM_ZH_REF_TEXT` | เสียงต้นแบบและคำที่พูดในนั้น อยู่นอก repo |
 | `JM_DB` | `server/data/jelly.db` (ไม่ขึ้น git) |
 | `JM_MODELS` | `/Users/dream2/projects/jelly/models` |
 | `JM_ASR_MODEL` / `JM_MT_MODEL` | `qwen3-asr-1.7b-8bit` / `qwen3.6-35b-a3b-4bit` (หน้า A และ B ใช้ตัวเดียวกันไปก่อน) |
+
+ติดตั้งเสียงใหม่ (แมค ครั้งเดียว ดาวน์โหลด ~1.4 GB):
+
+```bash
+cd server
+uv venv --python 3.12 .venv-newtts && uv pip install --python .venv-newtts/bin/python mlx-audio==0.6.13 soundfile
+.venv-newtts/bin/hf download mlx-community/ZONOS3-Mini --local-dir models/ZONOS3-Mini
+```

@@ -8,6 +8,7 @@ struct SpeechLabApp: App {
             TabView {
                 Tab("ถอดเสียงไทย", systemImage: "waveform") { ASRLabView() }
                 Tab("เสียงพูด", systemImage: "speaker.wave.2") { VoiceLabView() }
+                Tab("เสียงจากแมค", systemImage: "desktopcomputer") { MacVoiceLabView() }
             }
         }
     }

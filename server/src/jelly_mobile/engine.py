@@ -154,6 +154,21 @@ def fake_mt_worker(q_in, q_out) -> None:
 
 # ---------------------------------------------------------------- parent -----
 
+class NoEngine:
+    """serve --voices-only: no ASR or MT."""
+    status = "off"
+
+    def start(self) -> None: ...
+
+    def stop(self) -> None: ...
+
+    async def asr(self, pcm: bytes, lang: str) -> str:
+        raise EngineError("engine_down")
+
+    async def mt(self, messages: list[dict]) -> str:
+        raise EngineError("engine_down")
+
+
 class Engine:
     def __init__(self, asr_worker=mlx_asr_worker, mt_worker=mlx_mt_worker):
         ctx = mp.get_context("spawn")

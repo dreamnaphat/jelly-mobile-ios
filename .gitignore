@@ -13,3 +13,5 @@ DerivedData/
 ios/**/Local.xcconfig
 docs/voice-compare/
 server/data/
+server/.venv-newtts/
+server/models/

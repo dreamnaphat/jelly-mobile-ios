@@ -16,11 +16,13 @@ DB = Path(os.environ.get("JM_DB", Path(__file__).resolve().parents[2] / "data" /
 def serve(args, store: Store) -> int:
     import uvicorn
 
-    from . import engine as eng
+    from . import engine as eng, tts
     from .api import create_app
     from .line_login import verify_id_token
 
-    if args.fake:
+    if args.voices_only:
+        engine = eng.NoEngine()
+    elif args.fake:
         print("ใช้โมเดลจำลอง: ข้อความที่ได้ไม่ใช่คำแปลจริง", flush=True)
         engine = eng.Engine(eng.fake_asr_worker, eng.fake_mt_worker)
     else:
@@ -43,7 +45,7 @@ def serve(args, store: Store) -> int:
     verify = functools.partial(verify_id_token, channel_id=channel) if channel else None
     engine.start()
     try:
-        uvicorn.run(create_app(store, engine, verify), host=args.host, port=args.port,
+        uvicorn.run(create_app(store, engine, verify, tts.Voices(tts.FAKE_VOICES if args.fake else tts.VOICES)), host=args.host, port=args.port,
                     ws_max_size=65_536, log_level="warning")
     finally:
         engine.stop()
@@ -59,6 +61,7 @@ def main() -> int:
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8791)
     p.add_argument("--fake", action="store_true", help="ใช้โมเดลจำลอง (รันบน Windows ได้)")
+    p.add_argument("--voices-only", action="store_true", help="เปิดเฉพาะเสียงพูด ไม่โหลดโมเดลถอดเสียง/แปล (ใช้ความจำน้อยกว่ามาก)")
     p.add_argument("--force", action="store_true", help="รันแม้ความจำดูไม่พอ")
     p = sub.add_parser("invite", help="สร้างรหัสเชิญ")
     p.add_argument("page", choices=PAGES)

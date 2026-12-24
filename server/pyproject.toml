@@ -20,7 +20,7 @@ dependencies = [
 jelly-server = "jelly_mobile.__main__:main"
 
 [dependency-groups]
-dev = ["pytest", "httpx"]
+dev = ["pytest", "httpx", "numpy"]
 
 [build-system]
 requires = ["hatchling"]
