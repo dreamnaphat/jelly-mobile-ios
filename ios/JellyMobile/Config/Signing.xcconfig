@@ -1,0 +1,5 @@
+// Shared defaults. Do not put personal values here: copy Local.example.xcconfig
+// to Local.xcconfig (git-ignored) and set them there.
+DEVELOPMENT_TEAM =
+APP_BUNDLE_ID = com.jellymobile.app
+#include? "Local.xcconfig"

@@ -1,0 +1,6 @@
+// Copy this file to Local.xcconfig in the same folder, then fill in your Team ID
+// (developer.apple.com > Account > Membership details).
+DEVELOPMENT_TEAM = XXXXXXXXXX
+
+// Only if Xcode says the bundle ID is not available for your team:
+// APP_BUNDLE_ID = com.yourname.jellymobile
