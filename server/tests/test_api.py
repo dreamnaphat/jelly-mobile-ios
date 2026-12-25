@@ -9,7 +9,7 @@ from jelly_mobile.engine import EngineError
 from jelly_mobile.line_login import LineRejected
 from jelly_mobile.store import Store
 
-SEC = b"\0" * 32000
+SEC = b"\0\x20" * 16000                 # loud enough not to count as silence
 
 
 class InlineEngine:
@@ -17,6 +17,7 @@ class InlineEngine:
     delay = 0.0
     error = None
     asr_text = "heard"
+    replies = ()
 
     async def asr(self, pcm, lang):
         await asyncio.sleep(self.delay)
@@ -25,6 +26,8 @@ class InlineEngine:
     async def mt(self, messages):
         if self.error:
             raise EngineError(self.error)
+        if self.replies:
+            return self.replies.pop(0)
         return f"<{messages[-1]['content']}>"
 
 
@@ -122,6 +125,31 @@ def test_modes(env, mode, kinds, lang):
     assert [m["type"] for m in out] == kinds
     assert all(m["id"] == "u1" for m in out) and out[-1]["lang"] == lang
     assert out[-1]["text"] == out[-2]["text"]
+    assert out[-1]["confirm"] == mode.startswith("A")
+
+
+def test_page_a_shows_the_speaker_what_will_be_said(env):
+    client, store, engine = env
+    _, h = login(store, "admin")
+    with client.websocket_connect("/v1/session", headers=h) as ws:
+        def done(mode):
+            speak(ws, 1, mode)
+            return until_done(ws)[-1]
+
+        a = done("A.2.1")
+        assert a["back"] == f"<{a['text']}>" and a["question"] is False
+        assert done("A.1")["back"] is None                   # the result is already in their language
+        assert not {"back", "question", "warn"} & set(done("B.2.1"))
+        assert a["warn"] == []
+        engine.asr_text = "俺这两天呕血"
+        for mode in ("A.1", "A.2.1"):                        # from what was heard, before any rewriting
+            assert len(done(mode)["warn"]) == 1 and "大便带血" in done(mode)["warn"][0]
+        assert done("A.2.2")["warn"] == []
+        engine.asr_text = "头痛几天了？"
+        a = done("A.2.2")                                    # Mandarin where Thai was expected
+        assert a["back"] is None and a["question"] is True
+        engine.replies = ["头痛", "ปวด头", "ปวดหัว"]          # translation, mixed-up check, second check
+        assert done("A.2.2")["back"] == "ปวดหัว"
 
 
 def test_thai_text_skips_asr_and_other_modes_refuse_text(env):
@@ -202,3 +230,11 @@ def test_connection_limit_is_released(env):
     with client.websocket_connect("/v1/session", headers=h) as ws:
         speak(ws, 1, "B.1")
         assert until_done(ws)[-1]["type"] == "done"
+
+
+def test_silence_is_empty(env):
+    client, store, _ = env
+    _, auth = login(store, "A")
+    with client.websocket_connect("/v1/session", headers=auth) as ws:
+        speak(ws, 1, "A.1", b"\x20\0" * 16000)
+        assert until_done(ws) == [{"type": "error", "id": 1, "code": "empty"}]

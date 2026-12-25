@@ -16,3 +16,6 @@ server/data/
 server/.venv-newtts/
 server/models/
 docs/private/
+server/.venv-mt/
+server/bench/data/real/
+server/.venv-asr/

@@ -1,0 +1,116 @@
+{"id": "ct01", "src": "th", "tgt": "zh", "text": "ปวดหัวมากี่วันแล้วคะ", "must_any": [["几天", "多久", "多少天"]], "must_not": ["好几天"], "seen": true}
+{"id": "ct02", "src": "th", "tgt": "zh", "text": "ปวดหัวมากี่วันแล้วครับ", "must_any": [["几天", "多久", "多少天"]], "must_not": ["好几天"], "seen": true}
+{"id": "ct03", "src": "th", "tgt": "zh", "text": "ปวดหัวมากี่วันแล้ว", "must_any": [["几天", "多久", "多少天"]], "must_not": ["好几天"], "seen": true}
+{"id": "ct04", "src": "th", "tgt": "zh", "text": "ไอมานานเท่าไหร่แล้วคะ", "must_any": [["咳"], ["多久", "多长时间"]], "must_not": ["等"], "seen": true}
+{"id": "ct05", "src": "th", "tgt": "zh", "text": "นัดอีกครั้งวันจันทร์นะคะ", "must_any": [["周一", "星期一"], ["预约", "约", "复诊", "再来"]], "must_not": ["联系", "？"], "seen": true}
+{"id": "ct06", "src": "th", "tgt": "zh", "text": "มีไข้มากี่วันแล้วครับ", "must_any": [["发烧", "发热"], ["几天", "多久", "多少天"]], "must_not": ["好几天"], "seen": true}
+{"id": "ct07", "src": "th", "tgt": "zh", "text": "กินยาไปกี่เม็ดแล้วคะ", "must_any": [["几", "多少"], ["药"]], "must_not": ["好几"], "seen": true}
+{"id": "ct08", "src": "th", "tgt": "zh", "text": "ปวดตรงไหนครับ", "must_any": [["哪", "什么地方"], ["疼", "痛"]], "must_not": [], "seen": true}
+{"id": "ct09", "src": "th", "tgt": "zh", "text": "แพ้ยาอะไรไหมคะ", "must_any": [["过敏"], ["吗", "什么"]], "must_not": [], "seen": true}
+{"id": "ct10", "src": "th", "tgt": "zh", "text": "กินข้าวหรือยังครับ", "must_any": [["吃饭", "吃过", "饭"], ["吗", "没"]], "must_not": [], "seen": true}
+{"id": "ct11", "src": "th", "tgt": "zh", "text": "เจ็บมากไหม", "must_any": [["疼", "痛"], ["吗", "不"]], "must_not": [], "seen": true}
+{"id": "ct12", "src": "th", "tgt": "zh", "text": "เคยผ่าตัดมาก่อนหรือเปล่าครับ", "must_any": [["手术"], ["吗", "没"]], "must_not": [], "seen": true}
+{"id": "ct13", "src": "th", "tgt": "zh", "text": "นอนหลับดีไหมครับ", "must_any": [["睡"], ["吗", "怎么样", "如何"]], "must_not": [], "seen": true}
+{"id": "ct14", "src": "th", "tgt": "zh", "text": "ไม่มีอะไรน่ากังวลครับ", "must_any": [["担心"]], "must_not": ["吗", "？"], "seen": true}
+{"id": "ct15", "src": "th", "tgt": "zh", "text": "อาเจียนวันละกี่ครั้งครับ", "must_any": [["吐"], ["几次", "多少次"]], "must_not": ["好几次"], "seen": false}
+{"id": "ct16", "src": "th", "tgt": "zh", "text": "ถ่ายเหลวมากี่วันแล้วคะ", "must_any": [["拉肚子", "腹泻", "拉稀", "稀便"], ["几天", "多久", "多少天"]], "must_not": ["好几天"], "seen": false}
+{"id": "ct17", "src": "th", "tgt": "zh", "text": "เวียนหัวตอนลุกขึ้นยืนไหมครับ", "must_any": [["头晕", "眩晕"], ["站", "起"]], "must_not": [], "seen": false}
+{"id": "ct18", "src": "th", "tgt": "zh", "text": "หายใจไม่ออกตั้งแต่เมื่อไหร่คะ", "must_any": [["呼吸", "气"], ["什么时候", "何时"]], "must_not": [], "seen": false}
+{"id": "ct19", "src": "th", "tgt": "zh", "text": "เจ็บหน้าอกข้างซ้ายหรือข้างขวาครับ", "must_any": [["胸"], ["左"], ["右"], ["还是"]], "must_not": [], "seen": false}
+{"id": "ct20", "src": "th", "tgt": "zh", "text": "ตอนนี้กินยาอะไรอยู่บ้างคะ", "must_any": [["药"], ["什么", "哪些"]], "must_not": [], "seen": false}
+{"id": "ct21", "src": "th", "tgt": "zh", "text": "มีโรคประจำตัวไหมครับ", "must_any": [["慢性病", "基础疾病", "基础病", "长期疾病", "病史", "慢性疾病"]], "must_not": [], "seen": false}
+{"id": "ct22", "src": "th", "tgt": "zh", "text": "ท้องหรือเปล่าคะ", "must_any": [["怀孕"]], "must_not": ["肚子"], "seen": false}
+{"id": "ct23", "src": "th", "tgt": "zh", "text": "ประจำเดือนมาครั้งสุดท้ายเมื่อไหร่คะ", "must_any": [["月经", "例假"], ["什么时候", "何时"]], "must_not": [], "seen": false}
+{"id": "ct24", "src": "th", "tgt": "zh", "text": "งดน้ำงดอาหารหลังเที่ยงคืนนะคะ", "must_any": [["午夜", "十二点", "半夜", "12点", "零点"], ["禁食", "不要吃", "不能吃", "禁水", "不要进食", "勿进食", "停止进食"]], "must_not": ["？"], "seen": false}
+{"id": "ct25", "src": "th", "tgt": "zh", "text": "ห้ามขับรถหลังกินยานี้ครับ", "must_any": [["开车", "驾驶", "驾车"], ["不要", "不能", "禁止", "勿", "切勿", "不可"]], "must_not": [], "seen": false}
+{"id": "ct26", "src": "th", "tgt": "zh", "text": "ยานี้กินก่อนอาหารครึ่งชั่วโมง", "must_any": [["饭前", "餐前"], ["半小时", "半个小时", "三十分钟", "30分钟"]], "must_not": ["饭后"], "seen": false}
+{"id": "ct27", "src": "th", "tgt": "zh", "text": "กินยาครั้งละสองเม็ดก่อนนอน", "must_any": [["两片", "两粒", "两颗", "2片", "二片"], ["睡"]], "must_not": [], "seen": false}
+{"id": "ct28", "src": "th", "tgt": "zh", "text": "ถ้าไข้ไม่ลงในสามวันให้กลับมาหาหมอ", "must_any": [["三天", "3天"], ["退", "降"]], "must_not": [], "seen": false}
+{"id": "ct29", "src": "th", "tgt": "zh", "text": "ต้องตรวจเลือดก่อนนะครับ", "must_any": [["血"], ["先", "之前"]], "must_not": ["？", "吗"], "seen": false}
+{"id": "ct30", "src": "th", "tgt": "zh", "text": "ความดันสูงไปหน่อยครับ", "must_any": [["血压"], ["高"]], "must_not": ["？"], "seen": false}
+{"id": "ct31", "src": "th", "tgt": "zh", "text": "น้ำตาลในเลือดปกติดีค่ะ", "must_any": [["血糖"], ["正常"]], "must_not": ["？"], "seen": false}
+{"id": "ct32", "src": "th", "tgt": "zh", "text": "ผลตรวจออกแล้ว ไม่พบอะไรผิดปกติ", "must_any": [["结果"], ["异常", "正常"]], "must_not": ["？"], "seen": false}
+{"id": "ct33", "src": "th", "tgt": "zh", "text": "หมอจะฉีดยาแก้ปวดให้นะครับ", "must_any": [["止痛", "镇痛"], ["打", "注射"]], "must_not": ["？"], "seen": false}
+{"id": "ct34", "src": "th", "tgt": "zh", "text": "หายใจเข้าลึกๆ แล้วกลั้นไว้ครับ", "must_any": [["吸"], ["屏", "憋", "忍", "闭"]], "must_not": ["呼气"], "seen": false}
+{"id": "ct35", "src": "th", "tgt": "zh", "text": "อ้าปากกว้างๆ หน่อยครับ", "must_any": [["嘴", "口"], ["张"]], "must_not": [], "seen": false}
+{"id": "ct36", "src": "th", "tgt": "zh", "text": "นอนหงายแล้วงอเข่าขึ้นครับ", "must_any": [["仰", "平躺"], ["膝"]], "must_not": [], "seen": false}
+{"id": "ct37", "src": "th", "tgt": "zh", "text": "กดตรงนี้แล้วเจ็บไหมคะ", "must_any": [["按", "压"], ["疼", "痛"]], "must_not": [], "seen": false}
+{"id": "ct38", "src": "th", "tgt": "zh", "text": "ปัสสาวะแสบขัดไหมครับ", "must_any": [["尿", "小便", "排尿"], ["痛", "灼", "刺", "疼"]], "must_not": [], "seen": false}
+{"id": "ct39", "src": "th", "tgt": "zh", "text": "อาการดีขึ้นกว่าเมื่อวานไหมคะ", "must_any": [["昨天"], ["好"]], "must_not": [], "seen": false}
+{"id": "ct40", "src": "th", "tgt": "zh", "text": "ไม่ต้องผ่าตัดครับ กินยาก็หาย", "must_any": [["不需要手术", "不用手术", "不用做手术", "无需手术", "不必手术", "不需要做手术", "不用开刀", "不需要动手术"], ["药"]], "must_not": [], "seen": false}
+{"id": "cz01", "src": "zh", "tgt": "th", "text": "我咳嗽三天了，晚上更厉害。", "must_any": [["ไอ"], ["สามวัน", "3 วัน"], ["กลางคืน", "ตอนคืน", "ตกกลางคืน"]], "must_not": [], "seen": false}
+{"id": "cz02", "src": "zh", "tgt": "th", "text": "我对青霉素过敏。", "must_any": [["แพ้"], ["เพนิซิลลิน", "เพนิซิลิน", "เพนนิซิลลิน", "เพนนิซิลิน"]], "must_not": [], "seen": false}
+{"id": "cz03", "src": "zh", "tgt": "th", "text": "这个药要吃多久？", "must_any": [["ยา"], ["นานเท่า", "นานแค่ไหน", "กี่วัน", "นานเพียงใด"]], "must_not": [], "seen": false}
+{"id": "cz04", "src": "zh", "tgt": "th", "text": "我没有高血压，但是有糖尿病。", "must_any": [["ไม่มี", "ไม่ได้เป็น", "ไม่เป็น"], ["ความดัน"], ["เบาหวาน"]], "must_not": [], "seen": false}
+{"id": "cz05", "src": "zh", "tgt": "th", "text": "我怀孕五个月了。", "must_any": [["ท้อง", "ตั้งครรภ์"], ["ห้าเดือน", "5 เดือน"]], "must_not": [], "seen": false}
+{"id": "cz06", "src": "zh", "tgt": "th", "text": "昨天开始拉肚子，一天五六次。", "must_any": [["ท้องเสีย", "ท้องร่วง", "ถ่าย"], ["เมื่อวาน"], ["ห้า", "5"]], "must_not": [], "seen": false}
+{"id": "cz07", "src": "zh", "tgt": "th", "text": "左边胸口疼，喘不上气。", "must_any": [["ซ้าย"], ["อก"], ["หายใจ"]], "must_not": [], "seen": false}
+{"id": "cz08", "src": "zh", "tgt": "th", "text": "我可以不做手术吗？", "must_any": [["ผ่าตัด"], ["ไหม", "หรือไม่", "หรือเปล่า", "มั้ย"], ["ไม่"]], "must_not": [], "seen": false}
+{"id": "cz09", "src": "zh", "tgt": "th", "text": "吃了药还是不退烧。", "must_any": [["ยา"], ["ไข้"], ["ไม่"]], "must_not": [], "seen": false}
+{"id": "cz10", "src": "zh", "tgt": "th", "text": "请问厕所在哪里？", "must_any": [["ห้องน้ำ"], ["ไหน"]], "must_not": [], "seen": false}
+{"id": "cz11", "src": "zh", "tgt": "th", "text": "我妈妈八十岁了，走路不稳。", "must_any": [["แม่"], ["แปดสิบ", "80"], ["เดิน"]], "must_not": [], "seen": false}
+{"id": "cz12", "src": "zh", "tgt": "th", "text": "需要空腹来抽血吗？", "must_any": [["อดอาหาร", "งดอาหาร", "ท้องว่าง", "งดน้ำ"], ["เลือด"]], "must_not": ["ถ่ายเลือด"], "seen": false}
+{"id": "cf01", "src": "th", "tgt": "zh", "text": "ท้องเสียมากี่วันแล้วครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf02", "src": "th", "tgt": "zh", "text": "นอนไม่หลับมากี่คืนแล้วคะ", "must_any": [["几晚", "几个晚上", "几天"]], "must_not": ["好几"], "seen": false}
+{"id": "cf03", "src": "th", "tgt": "zh", "text": "เจ็บคอมานานหรือยังครับ", "must_any": [["嗓", "喉", "咽"]], "must_not": ["胸"], "seen": false}
+{"id": "cf04", "src": "th", "tgt": "zh", "text": "เป็นผื่นมานานเท่าไหร่แล้วคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf05", "src": "th", "tgt": "zh", "text": "คันมากี่วันแล้ว", "must_any": [["痒"], ["几天", "多久", "多少天"]], "must_not": [], "seen": false}
+{"id": "cf06", "src": "th", "tgt": "zh", "text": "น้ำมูกไหลมากี่วันแล้วครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf07", "src": "th", "tgt": "zh", "text": "ไอมีเสมหะไหมคะ", "must_any": [["痰"]], "must_not": ["我"], "seen": false}
+{"id": "cf08", "src": "th", "tgt": "zh", "text": "ไอแห้งหรือไอมีเสมหะครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf09", "src": "th", "tgt": "zh", "text": "ปวดตลอดเวลาหรือเป็นๆ หายๆ คะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf10", "src": "th", "tgt": "zh", "text": "ปวดท้องก่อนหรือหลังกินข้าวครับ", "must_any": [["还是"]], "must_not": [], "seen": false}
+{"id": "cf11", "src": "th", "tgt": "zh", "text": "สูบบุหรี่วันละกี่มวนคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf12", "src": "th", "tgt": "zh", "text": "ดื่มเหล้าบ่อยไหมครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf13", "src": "th", "tgt": "zh", "text": "น้ำหนักลดลงกี่กิโลคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf14", "src": "th", "tgt": "zh", "text": "ฉีดวัคซีนครบหรือยังครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf15", "src": "th", "tgt": "zh", "text": "มีเลือดปนในอุจจาระไหมคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf16", "src": "th", "tgt": "zh", "text": "ตั้งครรภ์กี่เดือนแล้วคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf17", "src": "th", "tgt": "zh", "text": "ครั้งสุดท้ายที่กินยาคือเมื่อไหร่ครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf18", "src": "th", "tgt": "zh", "text": "ขาบวมมากี่สัปดาห์แล้ว", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf19", "src": "th", "tgt": "zh", "text": "ยานี้ห้ามกินพร้อมนมนะครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf20", "src": "th", "tgt": "zh", "text": "กินยาให้หมดแม้อาการจะดีขึ้นแล้วนะคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf21", "src": "th", "tgt": "zh", "text": "ปวดหัวมาหลายวันแล้วค่ะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf22", "src": "th", "tgt": "zh", "text": "ถ้าหายใจลำบากให้ไปห้องฉุกเฉินทันที", "must_any": [], "must_not": [], "seen": false}
+{"id": "cf23", "src": "th", "tgt": "zh", "text": "ทายาวันละสองครั้ง เช้าเย็น", "must_any": [["涂", "抹", "擦"]], "must_not": ["吃", "体温"], "seen": false}
+{"id": "cf24", "src": "th", "tgt": "zh", "text": "พรุ่งนี้มาตัดไหมนะคะ", "must_any": [["拆线"]], "must_not": ["头发"], "seen": false}
+{"id": "cn01", "src": "th", "tgt": "zh", "text": "เจ็บคอเวลากลืนน้ำลายไหมครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn02", "src": "th", "tgt": "zh", "text": "เจ็บคอแต่ไม่มีไข้ใช่ไหมคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn03", "src": "th", "tgt": "zh", "text": "เสียงแหบมากี่วันแล้วครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn04", "src": "th", "tgt": "zh", "text": "หน้ามืดบ่อยไหมคะ", "must_any": [["发黑"]], "must_not": ["头晕"], "seen": false}
+{"id": "cn05", "src": "th", "tgt": "zh", "text": "มือชาข้างไหนครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn06", "src": "th", "tgt": "zh", "text": "เคยเป็นลมไหมคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn07", "src": "th", "tgt": "zh", "text": "ท้องผูกมากี่วันแล้วคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn08", "src": "th", "tgt": "zh", "text": "แผลมีหนองไหมครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn09", "src": "th", "tgt": "zh", "text": "อย่าให้แผลโดนน้ำสามวันนะคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn10", "src": "th", "tgt": "zh", "text": "อีกเจ็ดวันมาตัดไหมครับ", "must_any": [["拆线"]], "must_not": ["吗", "？"], "seen": false}
+{"id": "cn11", "src": "th", "tgt": "zh", "text": "เดี๋ยวหมอล้างแผลให้นะคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn12", "src": "th", "tgt": "zh", "text": "ทายาบางๆ ตรงที่คันนะครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn13", "src": "th", "tgt": "zh", "text": "หยอดตาข้างละหนึ่งหยดวันละสี่ครั้ง", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn14", "src": "th", "tgt": "zh", "text": "ยานี้กินแล้วง่วง อย่าขับรถนะคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn15", "src": "th", "tgt": "zh", "text": "ยาตัวนี้ใช้ทาภายนอกเท่านั้น ห้ามกิน", "must_any": [["外用"]], "must_not": [], "seen": false}
+{"id": "cn16", "src": "th", "tgt": "zh", "text": "เดี๋ยวพยาบาลจะเจาะเลือดนะคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn17", "src": "th", "tgt": "zh", "text": "ต้องนอนโรงพยาบาลสองคืนครับ", "must_any": [["两晚", "两夜", "两个晚上"]], "must_not": ["两天"], "seen": false}
+{"id": "cn18", "src": "th", "tgt": "zh", "text": "เคยแพ้ยาฆ่าเชื้อตัวไหนบ้างคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn19", "src": "th", "tgt": "zh", "text": "กำลังให้นมลูกอยู่หรือเปล่าคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn20", "src": "th", "tgt": "zh", "text": "ประจำเดือนขาดมากี่เดือนแล้วครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn21", "src": "th", "tgt": "zh", "text": "ปวดร้าวไปที่แขนไหมครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn22", "src": "th", "tgt": "zh", "text": "ปวดแบบจี๊ดๆ หรือปวดตื้อๆ คะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn23", "src": "th", "tgt": "zh", "text": "ปวดท้องตรงลิ้นปี่หรือท้องน้อยครับ", "must_any": [["还是"], ["上腹", "心窝", "心口"], ["小腹", "下腹"]], "must_not": ["肚脐"], "seen": false}
+{"id": "cn24", "src": "th", "tgt": "zh", "text": "ใจสั่นตอนไหนบ้างคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn25", "src": "th", "tgt": "zh", "text": "หายใจแล้วเจ็บหน้าอกไหมครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn26", "src": "th", "tgt": "zh", "text": "ในครอบครัวมีใครเป็นเบาหวานไหมคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn27", "src": "th", "tgt": "zh", "text": "วันนี้ฉี่กี่ครั้งแล้วครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn28", "src": "th", "tgt": "zh", "text": "อึเป็นสีดำไหมคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn29", "src": "th", "tgt": "zh", "text": "กินยาละลายลิ่มเลือดอยู่ไหมครับ", "must_any": [["抗凝"]], "must_not": ["溶栓"], "seen": false}
+{"id": "cn30", "src": "th", "tgt": "zh", "text": "หยุดยาเองไม่ได้นะครับ ต้องถามหมอก่อน", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn31", "src": "th", "tgt": "zh", "text": "ลืมกินยาให้กินทันทีที่นึกได้ แต่ห้ามกินสองเท่า", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn32", "src": "th", "tgt": "zh", "text": "ถ้ามีผื่นขึ้นให้หยุดยาแล้วมาพบหมอ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn33", "src": "th", "tgt": "zh", "text": "ถอดเสื้อขึ้นหน่อยครับ หมอจะฟังปอด", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn34", "src": "th", "tgt": "zh", "text": "แลบลิ้นหน่อยค่ะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn35", "src": "th", "tgt": "zh", "text": "ยกแขนขึ้นได้สุดไหมครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn36", "src": "th", "tgt": "zh", "text": "เคยกินยาตัวนี้มาก่อนไหมคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn37", "src": "th", "tgt": "zh", "text": "ล้มหัวฟาดพื้นแล้วสลบไปไหมครับ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn38", "src": "th", "tgt": "zh", "text": "อาการแบบนี้เป็นครั้งแรกหรือเคยเป็นมาก่อนคะ", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn39", "src": "th", "tgt": "zh", "text": "ไม่ใช่มะเร็งนะครับ ไม่ต้องกลัว", "must_any": [], "must_not": [], "seen": false}
+{"id": "cn40", "src": "th", "tgt": "zh", "text": "ต้องงดเหล้าอย่างน้อยหนึ่งเดือนนะครับ", "must_any": [], "must_not": [], "seen": false}

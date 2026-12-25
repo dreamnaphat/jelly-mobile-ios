@@ -26,6 +26,8 @@ MAX_TOKENS = 1024                      # a 60 s utterance must not be cut off
 # Jelly's model folder is read-only for this project.
 MODELS = Path(os.environ.get("JM_MODELS", "/Users/dream2/projects/jelly/models"))
 ASR_MODEL = os.environ.get("JM_ASR_MODEL", "qwen3-asr-1.7b-8bit")      # 8-bit, never 4-bit
+# Thai has its own recognizer (docs/benchmarks.md section 13), made by scripts/convert_typhoon.py.
+THAI_ASR = Path(os.environ.get("JM_THAI_ASR", Path(__file__).resolve().parents[2] / "models/typhoon-asr-1.7b-mlx-8bit"))
 MT_MODEL = os.environ.get("JM_MT_MODEL", "qwen3.6-35b-a3b-4bit")
 
 
@@ -62,8 +64,8 @@ def mlx_asr_worker(q_in, q_out) -> None:
     import mlx_audio.stt.models.base  # noqa: F401  (import first: breaks mlx_audio.stt's circular import)
     from mlx_audio.stt.utils import load_model
     path = MODELS / ASR_MODEL
-    _wire(model_gb(path))
-    model = load_model(str(path))
+    _wire(model_gb(path) + model_gb(THAI_ASR))
+    model, thai = load_model(str(path)), load_model(str(THAI_ASR))
     q_out.put(("ready", "asr"))
     while (job := q_in.get()) is not None:
         rid, pcm, lang = job
@@ -75,7 +77,10 @@ def mlx_asr_worker(q_in, q_out) -> None:
                 w.setsampwidth(2)
                 w.setframerate(SAMPLE_RATE)
                 w.writeframes(pcm)
-            out = model.generate(wav, language=lang, max_tokens=MAX_TOKENS, verbose=False)
+            if lang == "Thai":                   # Typhoon was trained with exactly this system text
+                out = thai.generate(wav, language=lang, system_prompt="Thai", max_tokens=MAX_TOKENS, verbose=False)
+            else:
+                out = model.generate(wav, language=lang, max_tokens=MAX_TOKENS, verbose=False)
             q_out.put(("ok", rid, (getattr(out, "text", "") or "").strip()))
         except Exception as e:
             q_out.put(("err", rid, type(e).__name__))

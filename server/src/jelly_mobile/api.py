@@ -5,10 +5,12 @@ ASGI and denies by default, so a new route is protected without remembering to.
 """
 from __future__ import annotations
 
+import array
 import asyncio
 import contextlib
 import json
 import logging
+import sys
 import time
 from collections import Counter
 from typing import Callable
@@ -20,6 +22,7 @@ from starlette.concurrency import run_in_threadpool
 from .engine import SAMPLE_RATE, EngineError
 from .line_login import LineRejected, LineUnavailable
 from .modes import MODES, messages_for, modes_for
+from .mt_prompts import back_messages, has_wrong_script, hearing_warnings, is_question
 from .store import Member, Store, StoreError
 from .tts import VoiceError, Voices
 
@@ -29,6 +32,7 @@ OPEN_PATHS = {("POST", "/v1/auth/line"), ("GET", "/healthz")}
 MAX_BODY = 16_384
 MAX_AUDIO_S = 60
 MIN_AUDIO_S = 0.2                      # an accidental tap
+SILENCE_PEAK = 330                     # 1% of full scale; Qwen3-ASR hears "嗯。" in silence
 MAX_TEXT = 2_000
 MAX_WAITING = 4                        # finished utterances queued on one connection
 MAX_CONNECTIONS = 3                    # per member; B.2 opens one per microphone
@@ -61,6 +65,13 @@ class MemberGate:
             return
         scope["jm_member"], scope["jm_token"] = member, token
         await self.app(scope, receive, send)
+
+
+def _silent(pcm: bytes) -> bool:
+    samples = array.array("h", pcm)
+    if sys.byteorder == "big":
+        samples.byteswap()
+    return max(max(samples), -min(samples)) < SILENCE_PEAK
 
 
 async def _json_body(request: Request) -> dict:
@@ -289,7 +300,7 @@ class Session:
             if rec is None or rec["id"] != uid:
                 return True                      # already refused; the app has the error
             pcm = bytes(rec["pcm"][:len(rec["pcm"]) // 2 * 2])
-            if len(pcm) < MIN_AUDIO_S * SAMPLE_RATE * 2:
+            if len(pcm) < MIN_AUDIO_S * SAMPLE_RATE * 2 or _silent(pcm):
                 await self._error(uid, "empty")
             else:
                 await self._enqueue(uid, rec["mode"], pcm)
@@ -325,8 +336,25 @@ class Session:
                 return
         else:
             text = source
+        heard = text
         for step in mode.steps:
             text = await self.engine.mt(messages_for(step, text))
             await self._send("normalized" if step[0] == "norm" else "mt", uid, text=text)
-        await self._send("done", uid, text=text, lang=mode.target,
+        check = await self._check(mode, heard, text) if mode.confirm else {}
+        await self._send("done", uid, text=text, lang=mode.target, confirm=mode.confirm, **check,
                          ms=round((time.perf_counter() - t0) * 1000))
+
+    async def _check(self, mode, heard: str, text: str) -> dict:
+        """What the speaker needs to see before letting the translation be spoken."""
+        warn = hearing_warnings(heard) if mode.steps[0] == ("norm", "kaifeng") else []
+        if mode.target == mode.spoken:           # A.1: they can read the result itself
+            return {"back": None, "question": is_question(text), "warn": warn}
+        for messages in (back_messages(text, mode.target, mode.spoken),
+                         messages_for(("clinic", mode.target, mode.spoken), text)):
+            back = await self.engine.mt(messages)
+            if not has_wrong_script(back, mode.spoken):
+                break
+        else:                                    # mixed languages both times: nothing the speaker can check
+            back = None
+        zh = text if mode.target == "zh" else back or ""
+        return {"back": back, "question": is_question(zh), "warn": warn}

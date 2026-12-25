@@ -27,11 +27,12 @@ def serve(args, store: Store) -> int:
         engine = eng.Engine(eng.fake_asr_worker, eng.fake_mt_worker)
     else:
         from . import sysinfo
-        for name in (eng.ASR_MODEL, eng.MT_MODEL):
-            if not (eng.MODELS / name).is_dir():
-                print(f"ไม่พบโมเดล {eng.MODELS / name} (ตั้ง JM_MODELS ได้)", file=sys.stderr)
+        models = (eng.MODELS / eng.ASR_MODEL, eng.MODELS / eng.MT_MODEL, eng.THAI_ASR)
+        for path in models:
+            if not path.is_dir():
+                print(f"ไม่พบโมเดล {path} (ดู docs/HANDOFF.md หรือตั้ง JM_MODELS / JM_THAI_ASR)", file=sys.stderr)
                 return 2
-        need = sum(eng.model_gb(eng.MODELS / n) for n in (eng.ASR_MODEL, eng.MT_MODEL)) * 1.25 + 6
+        need = sum(map(eng.model_gb, models)) * 1.25 + 6
         st = sysinfo.memory_state()
         if st.total_gb - st.wired_gb < need * 1.3 and not args.force:
             print(f"หยุดก่อน: ต้องการ ~{need:.0f} GB แต่มีโปรแกรมล็อกความจำไว้ {st.wired_gb:.0f} จาก "

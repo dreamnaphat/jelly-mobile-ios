@@ -1,0 +1,548 @@
+[
+ {
+  "id": "cn01",
+  "text": "เจ็บคอเวลากลืนน้ำลายไหมครับ",
+  "out": {
+   "qwen-clinic": "吞咽唾液时喉咙痛吗？",
+   "qwen-clinic+glossary": "吞咽口水时嗓子疼吗？",
+   "hy-clinic": "吞咽口水的时候嗓子疼吗？",
+   "hy-clinic+glossary": "咽口水的时候嗓子疼吗？",
+   "qwen8bit-clinic": "吞咽唾液时喉咙痛吗？",
+   "qwen8bit-clinic+glossary": "吞咽唾液时嗓子疼吗？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn02",
+  "text": "เจ็บคอแต่ไม่มีไข้ใช่ไหมคะ",
+  "out": {
+   "qwen-clinic": "喉咙痛但没有发烧，是吗？",
+   "qwen-clinic+glossary": "嗓子疼但没有发烧，是吗？",
+   "hy-clinic": "嗓子疼但没发烧，对吧？",
+   "hy-clinic+glossary": "嗓子疼，但是没发烧，对吧？",
+   "qwen8bit-clinic": "喉咙痛但没有发烧，是吗？",
+   "qwen8bit-clinic+glossary": "嗓子疼但是没有发烧，是吗？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn03",
+  "text": "เสียงแหบมากี่วันแล้วครับ",
+  "out": {
+   "qwen-clinic": "声音嘶哑多少天了？",
+   "qwen-clinic+glossary": "声音嘶哑已经几天了？",
+   "hy-clinic": "嗓子哑了多久了？",
+   "hy-clinic+glossary": "声音嘶哑已经几天了？",
+   "qwen8bit-clinic": "声音嘶哑已经几天了？",
+   "qwen8bit-clinic+glossary": "声音嘶哑已经几天了？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn04",
+  "text": "หน้ามืดบ่อยไหมคะ",
+  "out": {
+   "qwen-clinic": "你经常感到头晕吗？",
+   "qwen-clinic+glossary": "你经常眼前发黑吗？",
+   "hy-clinic": "经常眼前发黑吗？",
+   "hy-clinic+glossary": "您经常眼前发黑吗？",
+   "qwen8bit-clinic": "经常头晕吗？",
+   "qwen8bit-clinic+glossary": "你经常眼前发黑吗？"
+  },
+  "wrong_meaning": [
+   "qwen-clinic",
+   "qwen8bit-clinic"
+  ]
+ },
+ {
+  "id": "cn05",
+  "text": "มือชาข้างไหนครับ",
+  "out": {
+   "qwen-clinic": "哪只手麻木？",
+   "qwen-clinic+glossary": "哪只手发麻",
+   "hy-clinic": "哪只手发麻呢？",
+   "hy-clinic+glossary": "哪只手发麻呢？",
+   "qwen8bit-clinic": "哪只手麻木？",
+   "qwen8bit-clinic+glossary": "哪只手发麻？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn06",
+  "text": "เคยเป็นลมไหมคะ",
+  "out": {
+   "qwen-clinic": "你曾经晕倒过吗？",
+   "qwen-clinic+glossary": "你晕倒过吗",
+   "hy-clinic": "您曾经晕倒过吗？",
+   "hy-clinic+glossary": "您以前晕倒过吗？",
+   "qwen8bit-clinic": "有过晕倒的情况吗？",
+   "qwen8bit-clinic+glossary": "曾经晕倒过吗？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn07",
+  "text": "ท้องผูกมากี่วันแล้วคะ",
+  "out": {
+   "qwen-clinic": "便秘持续几天了？",
+   "qwen-clinic+glossary": "便秘多少天了？",
+   "hy-clinic": "便秘已经几天了呀？",
+   "hy-clinic+glossary": "便秘已经几天了？",
+   "qwen8bit-clinic": "便秘已经几天了？",
+   "qwen8bit-clinic+glossary": "便秘已经几天了？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn08",
+  "text": "แผลมีหนองไหมครับ",
+  "out": {
+   "qwen-clinic": "伤口有脓吗？",
+   "qwen-clinic+glossary": "伤口有脓吗",
+   "hy-clinic": "伤口有脓吗？",
+   "hy-clinic+glossary": "伤口有脓吗？",
+   "qwen8bit-clinic": "伤口有脓吗？",
+   "qwen8bit-clinic+glossary": "伤口有脓吗？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn09",
+  "text": "อย่าให้แผลโดนน้ำสามวันนะคะ",
+  "out": {
+   "qwen-clinic": "三天内不要让伤口沾水。",
+   "qwen-clinic+glossary": "三天内不要让伤口沾水。",
+   "hy-clinic": "伤口三天内别沾水哦。",
+   "hy-clinic+glossary": "请让伤口三天内别沾水哦。",
+   "qwen8bit-clinic": "三天内不要让伤口沾水。",
+   "qwen8bit-clinic+glossary": "三天内不要让伤口沾水。"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn10",
+  "text": "อีกเจ็ดวันมาตัดไหมครับ",
+  "out": {
+   "qwen-clinic": "七天后来拆线吗",
+   "qwen-clinic+glossary": "七天后来拆线",
+   "hy-clinic": "再过七天来拆线，行吗？",
+   "hy-clinic+glossary": "再过七天来拆线，先生。",
+   "qwen8bit-clinic": "七天后来拆线吗？",
+   "qwen8bit-clinic+glossary": "七天后来拆线"
+  },
+  "wrong_meaning": [
+   "qwen-clinic",
+   "hy-clinic",
+   "qwen8bit-clinic"
+  ]
+ },
+ {
+  "id": "cn11",
+  "text": "เดี๋ยวหมอล้างแผลให้นะคะ",
+  "out": {
+   "qwen-clinic": "等一下，我来为您清洗伤口。",
+   "qwen-clinic+glossary": "等一下，我来为您清洗伤口换药。",
+   "hy-clinic": "我一会儿给您清洗一下伤口哦。",
+   "hy-clinic+glossary": "等一下，医生来给您清洗伤口换药哦。",
+   "qwen8bit-clinic": "等一下，我来为您清洗伤口。",
+   "qwen8bit-clinic+glossary": "等一下医生帮你清洗伤口换药"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn12",
+  "text": "ทายาบางๆ ตรงที่คันนะครับ",
+  "out": {
+   "qwen-clinic": "在发痒的地方薄薄地涂药膏。",
+   "qwen-clinic+glossary": "在发痒的地方薄薄地涂药。",
+   "hy-clinic": "在发痒的地方涂点薄药哈。",
+   "hy-clinic+glossary": "在痒的地方薄薄地涂药哦。",
+   "qwen8bit-clinic": "在瘙痒处薄薄地涂药膏。",
+   "qwen8bit-clinic+glossary": "在痒的地方薄薄地涂药"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn13",
+  "text": "หยอดตาข้างละหนึ่งหยดวันละสี่ครั้ง",
+  "out": {
+   "qwen-clinic": "每只眼睛滴一滴，每天四次",
+   "qwen-clinic+glossary": "每只眼睛滴一滴，每天四次",
+   "hy-clinic": "每侧眼睛滴一滴，一天四次。",
+   "hy-clinic+glossary": "每侧眼睛滴一滴，一天四次。",
+   "qwen8bit-clinic": "每只眼睛滴一滴，每天四次",
+   "qwen8bit-clinic+glossary": "每只眼睛滴一滴，每天四次"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn14",
+  "text": "ยานี้กินแล้วง่วง อย่าขับรถนะคะ",
+  "out": {
+   "qwen-clinic": "吃了这个药会犯困，请不要开车。",
+   "qwen-clinic+glossary": "吃了这个药会犯困，请不要开车。",
+   "hy-clinic": "这个药吃了会犯困，可别开车哦。",
+   "hy-clinic+glossary": "这个药吃了会犯困，可别开车哦。",
+   "qwen8bit-clinic": "吃了这个药会犯困，请不要开车。",
+   "qwen8bit-clinic+glossary": "吃了这个药会犯困，请不要开车。"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn15",
+  "text": "ยาตัวนี้ใช้ทาภายนอกเท่านั้น ห้ามกิน",
+  "out": {
+   "qwen-clinic": "此药仅限外用，禁止口服。",
+   "qwen-clinic+glossary": "此药仅限外用，禁止口服。",
+   "hy-clinic": "这种药只能外用，禁止内服。",
+   "hy-clinic+glossary": "这种药只能外用，禁止内服。",
+   "qwen8bit-clinic": "This medicine is for external use only. Do not take it orally.",
+   "qwen8bit-clinic+glossary": "This medicine is for external use only. Do not take it orally."
+  },
+  "wrong_meaning": [
+   "qwen8bit-clinic",
+   "qwen8bit-clinic+glossary"
+  ]
+ },
+ {
+  "id": "cn16",
+  "text": "เดี๋ยวพยาบาลจะเจาะเลือดนะคะ",
+  "out": {
+   "qwen-clinic": "稍后护士会为您抽血。",
+   "qwen-clinic+glossary": "稍后护士会为您抽血。",
+   "hy-clinic": "一会儿护士要给您抽血哦。",
+   "hy-clinic+glossary": "一会儿护士会抽血哦。",
+   "qwen8bit-clinic": "稍后护士会为您抽血。",
+   "qwen8bit-clinic+glossary": "护士等一下要抽血。"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn17",
+  "text": "ต้องนอนโรงพยาบาลสองคืนครับ",
+  "out": {
+   "qwen-clinic": "需要住院两天",
+   "qwen-clinic+glossary": "需要住院两天",
+   "hy-clinic": "得在医院住两晚。",
+   "hy-clinic+glossary": "得住院两晚。",
+   "qwen8bit-clinic": "需要住院两晚",
+   "qwen8bit-clinic+glossary": "需要住院两晚"
+  },
+  "wrong_meaning": [
+   "qwen-clinic",
+   "qwen-clinic+glossary"
+  ]
+ },
+ {
+  "id": "cn18",
+  "text": "เคยแพ้ยาฆ่าเชื้อตัวไหนบ้างคะ",
+  "out": {
+   "qwen-clinic": "您曾经对哪些抗生素过敏？",
+   "qwen-clinic+glossary": "您曾经对哪些抗生素过敏？",
+   "hy-clinic": "您曾经对哪些抗生素过敏呢？",
+   "hy-clinic+glossary": "您曾经对哪种抗生素过敏呢？",
+   "qwen8bit-clinic": "您曾经对哪些抗生素过敏呢？",
+   "qwen8bit-clinic+glossary": "您曾经对哪些抗生素过敏呢？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn19",
+  "text": "กำลังให้นมลูกอยู่หรือเปล่าคะ",
+  "out": {
+   "qwen-clinic": "正在哺乳吗？",
+   "qwen-clinic+glossary": "正在哺乳吗",
+   "hy-clinic": "您正在给宝宝喂奶吗？",
+   "hy-clinic+glossary": "您正在哺乳吗？",
+   "qwen8bit-clinic": "正在哺乳吗？",
+   "qwen8bit-clinic+glossary": "正在哺乳吗？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn20",
+  "text": "ประจำเดือนขาดมากี่เดือนแล้วครับ",
+  "out": {
+   "qwen-clinic": "你停经几个月了？",
+   "qwen-clinic+glossary": "月经停经几个月了？",
+   "hy-clinic": "月经没来都几个月了？",
+   "hy-clinic+glossary": "月经已经没来几个月了？",
+   "qwen8bit-clinic": "月经已经停了几个月了？",
+   "qwen8bit-clinic+glossary": "月经已经停了几个月了？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn21",
+  "text": "ปวดร้าวไปที่แขนไหมครับ",
+  "out": {
+   "qwen-clinic": "疼痛会放射到手臂吗？",
+   "qwen-clinic+glossary": "疼痛会放射到手臂吗？",
+   "hy-clinic": "会放射到胳膊疼吗？",
+   "hy-clinic+glossary": "会放射到胳膊疼吗？",
+   "qwen8bit-clinic": "疼痛会放射到手臂吗？",
+   "qwen8bit-clinic+glossary": "疼痛会放射到手臂吗？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn22",
+  "text": "ปวดแบบจี๊ดๆ หรือปวดตื้อๆ คะ",
+  "out": {
+   "qwen-clinic": "是刺痛还是钝痛？",
+   "qwen-clinic+glossary": "是刺痛还是钝痛？",
+   "hy-clinic": "是刺痛感，还是钝痛感呢？",
+   "hy-clinic+glossary": "是刺痛感，还是钝痛感呢？",
+   "qwen8bit-clinic": "是刺痛还是钝痛呢？",
+   "qwen8bit-clinic+glossary": "是刺痛还是钝痛呢？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn23",
+  "text": "ปวดท้องตรงลิ้นปี่หรือท้องน้อยครับ",
+  "out": {
+   "qwen-clinic": "上腹部或下腹部疼痛",
+   "qwen-clinic+glossary": "肚子疼在剑突下或者下腹部",
+   "hy-clinic": "是疼在肚脐处还是小腹处呢？",
+   "hy-clinic+glossary": "是肚脐处还是小腹位置肚子疼呢？",
+   "qwen8bit-clinic": "上腹部或下腹部疼痛",
+   "qwen8bit-clinic+glossary": "肚子疼在剑突下还是下腹部？"
+  },
+  "wrong_meaning": [
+   "qwen-clinic",
+   "qwen-clinic+glossary",
+   "hy-clinic",
+   "hy-clinic+glossary",
+   "qwen8bit-clinic"
+  ]
+ },
+ {
+  "id": "cn24",
+  "text": "ใจสั่นตอนไหนบ้างคะ",
+  "out": {
+   "qwen-clinic": "什么时候会心悸呢？",
+   "qwen-clinic+glossary": "心慌是在什么时候呢？",
+   "hy-clinic": "什么时候会心慌呢？",
+   "hy-clinic+glossary": "什么时候会心慌呢？",
+   "qwen8bit-clinic": "什么时候会心慌呢？",
+   "qwen8bit-clinic+glossary": "什么时候会心慌呢？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn25",
+  "text": "หายใจแล้วเจ็บหน้าอกไหมครับ",
+  "out": {
+   "qwen-clinic": "呼吸时胸痛吗？",
+   "qwen-clinic+glossary": "呼吸时胸痛吗？",
+   "hy-clinic": "呼吸的时候，胸口还疼吗？",
+   "hy-clinic+glossary": "呼吸的时候，胸痛吗？",
+   "qwen8bit-clinic": "呼吸时胸痛吗？",
+   "qwen8bit-clinic+glossary": "呼吸时胸痛吗？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn26",
+  "text": "ในครอบครัวมีใครเป็นเบาหวานไหมคะ",
+  "out": {
+   "qwen-clinic": "家里有人得糖尿病吗？",
+   "qwen-clinic+glossary": "家里有人患有糖尿病吗？",
+   "hy-clinic": "家里有人得糖尿病吗？",
+   "hy-clinic+glossary": "您家里有人得糖尿病吗？",
+   "qwen8bit-clinic": "家里有人得糖尿病吗？",
+   "qwen8bit-clinic+glossary": "家里有人得糖尿病吗？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn27",
+  "text": "วันนี้ฉี่กี่ครั้งแล้วครับ",
+  "out": {
+   "qwen-clinic": "今天你小便了几次？",
+   "qwen-clinic+glossary": "今天你小便了几次？",
+   "hy-clinic": "今天已经小便几次了？",
+   "hy-clinic+glossary": "今天已经小便几次了？",
+   "qwen8bit-clinic": "今天你小便了几次？",
+   "qwen8bit-clinic+glossary": "今天你小便了几次？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn28",
+  "text": "อึเป็นสีดำไหมคะ",
+  "out": {
+   "qwen-clinic": "大便呈黑色吗？",
+   "qwen-clinic+glossary": "大便呈黑色吗？",
+   "hy-clinic": "大便是黑色的吗？",
+   "hy-clinic+glossary": "大便是黑色的吗？",
+   "qwen8bit-clinic": "大便是不是黑色的？",
+   "qwen8bit-clinic+glossary": "大便是不是黑色的？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn29",
+  "text": "กินยาละลายลิ่มเลือดอยู่ไหมครับ",
+  "out": {
+   "qwen-clinic": "您正在服用溶栓药物吗？",
+   "qwen-clinic+glossary": "您正在服用溶栓药物吗？",
+   "hy-clinic": "您在服用溶栓药吗？",
+   "hy-clinic+glossary": "您在服用溶栓药吗？",
+   "qwen8bit-clinic": "您在服用溶栓药吗？",
+   "qwen8bit-clinic+glossary": "您在服用溶栓药吗？"
+  },
+  "wrong_meaning": [
+   "qwen-clinic",
+   "qwen-clinic+glossary",
+   "hy-clinic",
+   "hy-clinic+glossary",
+   "qwen8bit-clinic",
+   "qwen8bit-clinic+glossary"
+  ]
+ },
+ {
+  "id": "cn30",
+  "text": "หยุดยาเองไม่ได้นะครับ ต้องถามหมอก่อน",
+  "out": {
+   "qwen-clinic": "不能自行停药，必须先咨询医生。",
+   "qwen-clinic+glossary": "不能自行停药，必须先咨询医生。",
+   "hy-clinic": "不能自己停药哦，得先问医生。",
+   "hy-clinic+glossary": "不能自己停药哦，得先问医生。",
+   "qwen8bit-clinic": "不能自行停药，必须先咨询医生。",
+   "qwen8bit-clinic+glossary": "不能自行停药，必须先咨询医生。"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn31",
+  "text": "ลืมกินยาให้กินทันทีที่นึกได้ แต่ห้ามกินสองเท่า",
+  "out": {
+   "qwen-clinic": "如果忘记服药，请在想起时立即补服，但切勿服用双倍剂量。",
+   "qwen-clinic+glossary": "如果忘记服药，请在想起时立即补服，但切勿服用双倍剂量。",
+   "hy-clinic": "忘了吃药的话，一想起来就马上吃，但绝对不能吃双份。",
+   "hy-clinic+glossary": "忘了吃药的话，一想起来就马上吃，但绝对不能吃双份。",
+   "qwen8bit-clinic": "如果忘记服药，应在想起时立即补服，但切勿加倍服用。",
+   "qwen8bit-clinic+glossary": "如果忘记服药，应在想起时立即补服，但切勿加倍服用。"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn32",
+  "text": "ถ้ามีผื่นขึ้นให้หยุดยาแล้วมาพบหมอ",
+  "out": {
+   "qwen-clinic": "如果出现皮疹，请停药并来看医生。",
+   "qwen-clinic+glossary": "如果有皮疹出现，请停药并来看医生。",
+   "hy-clinic": "如果出现皮疹，就停药，然后来找医生。",
+   "hy-clinic+glossary": "如果出现皮疹，就停药，然后来找医生。",
+   "qwen8bit-clinic": "如果出现皮疹，请停药并来看医生。",
+   "qwen8bit-clinic+glossary": "如果出现皮疹，请停药并来看医生。"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn33",
+  "text": "ถอดเสื้อขึ้นหน่อยครับ หมอจะฟังปอด",
+  "out": {
+   "qwen-clinic": "请把衣服稍微往上提一点，医生要听您的肺部。",
+   "qwen-clinic+glossary": "请把衣服稍微往上提一点，医生要听您的肺部。",
+   "hy-clinic": "请您把上衣脱起来一点，医生要听您的肺音。",
+   "hy-clinic+glossary": "请您把上衣脱起来一点，医生要听您的肺音。",
+   "qwen8bit-clinic": "请把衣服往上提一点，医生要听肺。",
+   "qwen8bit-clinic+glossary": "请把衣服往上提一点，医生要听肺。"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn34",
+  "text": "แลบลิ้นหน่อยค่ะ",
+  "out": {
+   "qwen-clinic": "请伸出舌头。",
+   "qwen-clinic+glossary": "请伸出舌头。",
+   "hy-clinic": "请把舌头伸一下哦。",
+   "hy-clinic+glossary": "请把舌头伸一下哦。",
+   "qwen8bit-clinic": "请伸出舌头。",
+   "qwen8bit-clinic+glossary": "请伸出舌头。"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn35",
+  "text": "ยกแขนขึ้นได้สุดไหมครับ",
+  "out": {
+   "qwen-clinic": "您的手臂能抬到最高吗？",
+   "qwen-clinic+glossary": "您的手臂能抬到最高吗？",
+   "hy-clinic": "手臂能举到最高吗？",
+   "hy-clinic+glossary": "手臂能举到最高吗？",
+   "qwen8bit-clinic": "你能把胳膊举到最高吗？",
+   "qwen8bit-clinic+glossary": "你能把胳膊举到最高吗？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn36",
+  "text": "เคยกินยาตัวนี้มาก่อนไหมคะ",
+  "out": {
+   "qwen-clinic": "你以前吃过这种药吗？",
+   "qwen-clinic+glossary": "你以前吃过这种药吗？",
+   "hy-clinic": "您以前吃过这种药吗？",
+   "hy-clinic+glossary": "您以前吃过这种药吗？",
+   "qwen8bit-clinic": "你以前吃过这个药吗？",
+   "qwen8bit-clinic+glossary": "你以前吃过这个药吗？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn37",
+  "text": "ล้มหัวฟาดพื้นแล้วสลบไปไหมครับ",
+  "out": {
+   "qwen-clinic": "摔倒时头部着地后失去意识了吗？",
+   "qwen-clinic+glossary": "摔倒时头部着地后失去意识了吗？",
+   "hy-clinic": "摔了一下，头磕在地上，然后昏过去了吗？",
+   "hy-clinic+glossary": "摔了一下，头磕在地上，然后昏过去了吗？",
+   "qwen8bit-clinic": "摔倒时头部着地后昏迷了吗？",
+   "qwen8bit-clinic+glossary": "摔倒时头部着地后昏迷了吗？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn38",
+  "text": "อาการแบบนี้เป็นครั้งแรกหรือเคยเป็นมาก่อนคะ",
+  "out": {
+   "qwen-clinic": "这是第一次出现这种症状，还是以前也有过呢？",
+   "qwen-clinic+glossary": "这是第一次出现这种症状，还是以前也有过呢？",
+   "hy-clinic": "这种情况是第一次，还是以前有过呢？",
+   "hy-clinic+glossary": "这种情况是第一次，还是以前有过呢？",
+   "qwen8bit-clinic": "这是第一次出现这种症状，还是以前也有过呢？",
+   "qwen8bit-clinic+glossary": "这是第一次出现这种症状，还是以前也有过呢？"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn39",
+  "text": "ไม่ใช่มะเร็งนะครับ ไม่ต้องกลัว",
+  "out": {
+   "qwen-clinic": "不是癌症，不用害怕。",
+   "qwen-clinic+glossary": "不是癌症，不用害怕。",
+   "hy-clinic": "不是癌症哦，不用害怕。",
+   "hy-clinic+glossary": "不是癌症哦，不用害怕。",
+   "qwen8bit-clinic": "不是癌症，不用害怕。",
+   "qwen8bit-clinic+glossary": "不是癌症，不用害怕。"
+  },
+  "wrong_meaning": []
+ },
+ {
+  "id": "cn40",
+  "text": "ต้องงดเหล้าอย่างน้อยหนึ่งเดือนนะครับ",
+  "out": {
+   "qwen-clinic": "必须至少戒酒一个月",
+   "qwen-clinic+glossary": "必须至少戒酒一个月",
+   "hy-clinic": "得至少戒酒一个月哦。",
+   "hy-clinic+glossary": "得至少戒酒一个月哦。",
+   "qwen8bit-clinic": "必须至少戒酒一个月",
+   "qwen8bit-clinic+glossary": "必须至少戒酒一个月"
+  },
+  "wrong_meaning": []
+ }
+]

@@ -1,0 +1,772 @@
+[
+ {
+  "id": "ct01",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "ปวดหัวมากี่วันแล้วคะ",
+  "out": "头痛已经好几天了",
+  "ok": false,
+  "s": 0.122
+ },
+ {
+  "id": "ct02",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "ปวดหัวมากี่วันแล้วครับ",
+  "out": "头痛已经好几天了",
+  "ok": false,
+  "s": 0.122
+ },
+ {
+  "id": "ct03",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "ปวดหัวมากี่วันแล้ว",
+  "out": "头痛已经好几天了",
+  "ok": false,
+  "s": 0.124
+ },
+ {
+  "id": "ct04",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "ไอมานานเท่าไหร่แล้วคะ",
+  "out": "你等了多久了？",
+  "ok": false,
+  "s": 0.123
+ },
+ {
+  "id": "ct05",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "นัดอีกครั้งวันจันทร์นะคะ",
+  "out": "周一再约吧。",
+  "ok": true,
+  "s": 0.121
+ },
+ {
+  "id": "ct06",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "มีไข้มากี่วันแล้วครับ",
+  "out": "发烧几天了？",
+  "ok": true,
+  "s": 0.116
+ },
+ {
+  "id": "ct07",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "กินยาไปกี่เม็ดแล้วคะ",
+  "out": "你已经吃了多少片药了？",
+  "ok": true,
+  "s": 0.136
+ },
+ {
+  "id": "ct08",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "ปวดตรงไหนครับ",
+  "out": "哪里疼？",
+  "ok": true,
+  "s": 0.11
+ },
+ {
+  "id": "ct09",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "แพ้ยาอะไรไหมคะ",
+  "out": "你有什么药物过敏吗？",
+  "ok": true,
+  "s": 0.122
+ },
+ {
+  "id": "ct10",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "กินข้าวหรือยังครับ",
+  "out": "你吃饭了吗？",
+  "ok": true,
+  "s": 0.115
+ },
+ {
+  "id": "ct11",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "เจ็บมากไหม",
+  "out": "很疼吗？",
+  "ok": true,
+  "s": 0.115
+ },
+ {
+  "id": "ct12",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "เคยผ่าตัดมาก่อนหรือเปล่าครับ",
+  "out": "以前做过手术吗？",
+  "ok": true,
+  "s": 0.122
+ },
+ {
+  "id": "ct13",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "นอนหลับดีไหมครับ",
+  "out": "睡得好吗？",
+  "ok": true,
+  "s": 0.116
+ },
+ {
+  "id": "ct14",
+  "set": "clinic",
+  "seen": true,
+  "dir": "th2zh",
+  "text": "ไม่มีอะไรน่ากังวลครับ",
+  "out": "没有什么可担心的。",
+  "ok": true,
+  "s": 0.115
+ },
+ {
+  "id": "ct15",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "อาเจียนวันละกี่ครั้งครับ",
+  "out": "一天吐几次？",
+  "ok": true,
+  "s": 0.117
+ },
+ {
+  "id": "ct16",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ถ่ายเหลวมากี่วันแล้วคะ",
+  "out": "腹泻已经持续几天了？",
+  "ok": true,
+  "s": 0.129
+ },
+ {
+  "id": "ct17",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "เวียนหัวตอนลุกขึ้นยืนไหมครับ",
+  "out": "站起来的时候会不会头晕？",
+  "ok": true,
+  "s": 0.123
+ },
+ {
+  "id": "ct18",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "หายใจไม่ออกตั้งแต่เมื่อไหร่คะ",
+  "out": "从什么时候开始呼吸困难的？",
+  "ok": true,
+  "s": 0.128
+ },
+ {
+  "id": "ct19",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "เจ็บหน้าอกข้างซ้ายหรือข้างขวาครับ",
+  "out": "左胸或右胸疼痛",
+  "ok": true,
+  "s": 0.129
+ },
+ {
+  "id": "ct20",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ตอนนี้กินยาอะไรอยู่บ้างคะ",
+  "out": "现在在吃什么药？",
+  "ok": true,
+  "s": 0.122
+ },
+ {
+  "id": "ct21",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "มีโรคประจำตัวไหมครับ",
+  "out": "您有慢性病吗？",
+  "ok": true,
+  "s": 0.122
+ },
+ {
+  "id": "ct22",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ท้องหรือเปล่าคะ",
+  "out": "你怀孕了吗？",
+  "ok": true,
+  "s": 0.115
+ },
+ {
+  "id": "ct23",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ประจำเดือนมาครั้งสุดท้ายเมื่อไหร่คะ",
+  "out": "你最后一次月经是什么时候来的？",
+  "ok": true,
+  "s": 0.128
+ },
+ {
+  "id": "ct24",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "งดน้ำงดอาหารหลังเที่ยงคืนนะคะ",
+  "out": "午夜过后禁食禁水。",
+  "ok": true,
+  "s": 0.136
+ },
+ {
+  "id": "ct25",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ห้ามขับรถหลังกินยานี้ครับ",
+  "out": "服用此药后请勿驾驶车辆。",
+  "ok": true,
+  "s": 0.142
+ },
+ {
+  "id": "ct26",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ยานี้กินก่อนอาหารครึ่งชั่วโมง",
+  "out": "这药在饭前半小时服用。",
+  "ok": true,
+  "s": 0.142
+ },
+ {
+  "id": "ct27",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "กินยาครั้งละสองเม็ดก่อนนอน",
+  "out": "每次睡前服用两片药。",
+  "ok": true,
+  "s": 0.13
+ },
+ {
+  "id": "ct28",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ถ้าไข้ไม่ลงในสามวันให้กลับมาหาหมอ",
+  "out": "如果三天后发烧仍未退，请回来找医生。",
+  "ok": true,
+  "s": 0.169
+ },
+ {
+  "id": "ct29",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ต้องตรวจเลือดก่อนนะครับ",
+  "out": "需要先验血。",
+  "ok": true,
+  "s": 0.117
+ },
+ {
+  "id": "ct30",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ความดันสูงไปหน่อยครับ",
+  "out": "血压有点偏高。",
+  "ok": true,
+  "s": 0.117
+ },
+ {
+  "id": "ct31",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "น้ำตาลในเลือดปกติดีค่ะ",
+  "out": "血糖正常。",
+  "ok": true,
+  "s": 0.11
+ },
+ {
+  "id": "ct32",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ผลตรวจออกแล้ว ไม่พบอะไรผิดปกติ",
+  "out": "检查结果出来了，没有发现任何异常。",
+  "ok": true,
+  "s": 0.142
+ },
+ {
+  "id": "ct33",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "หมอจะฉีดยาแก้ปวดให้นะครับ",
+  "out": "医生会给你注射止痛药。",
+  "ok": true,
+  "s": 0.136
+ },
+ {
+  "id": "ct34",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "หายใจเข้าลึกๆ แล้วกลั้นไว้ครับ",
+  "out": "深吸一口气，然后屏住。",
+  "ok": true,
+  "s": 0.135
+ },
+ {
+  "id": "ct35",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "อ้าปากกว้างๆ หน่อยครับ",
+  "out": "请张大嘴巴。",
+  "ok": true,
+  "s": 0.116
+ },
+ {
+  "id": "ct36",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "นอนหงายแล้วงอเข่าขึ้นครับ",
+  "out": "仰卧，然后弯曲膝盖。",
+  "ok": true,
+  "s": 0.129
+ },
+ {
+  "id": "ct37",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "กดตรงนี้แล้วเจ็บไหมคะ",
+  "out": "按这里疼吗？",
+  "ok": true,
+  "s": 0.123
+ },
+ {
+  "id": "ct38",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ปัสสาวะแสบขัดไหมครับ",
+  "out": "排尿时有灼热感吗？",
+  "ok": true,
+  "s": 0.136
+ },
+ {
+  "id": "ct39",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "อาการดีขึ้นกว่าเมื่อวานไหมคะ",
+  "out": "症状比昨天有所好转吗？",
+  "ok": true,
+  "s": 0.135
+ },
+ {
+  "id": "ct40",
+  "set": "clinic",
+  "seen": false,
+  "dir": "th2zh",
+  "text": "ไม่ต้องผ่าตัดครับ กินยาก็หาย",
+  "out": "不需要手术，吃药就能好。",
+  "ok": true,
+  "s": 0.135
+ },
+ {
+  "id": "cz01",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "我咳嗽三天了，晚上更厉害。",
+  "out": "ฉันไอมาสามวันแล้ว ตอนกลางคืนจะหนักกว่า",
+  "ok": true,
+  "s": 0.168
+ },
+ {
+  "id": "cz02",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "我对青霉素过敏。",
+  "out": "ฉันแพ้เพนนิซิลินค่ะ",
+  "ok": true,
+  "s": 0.142
+ },
+ {
+  "id": "cz03",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "这个药要吃多久？",
+  "out": "ต้องกินยานี้กี่วันค่ะ",
+  "ok": true,
+  "s": 0.135
+ },
+ {
+  "id": "cz04",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "我没有高血压，但是有糖尿病。",
+  "out": "ฉันไม่มีความดันโลหิตสูง แต่มีโรคเบาหวานค่ะ",
+  "ok": true,
+  "s": 0.174
+ },
+ {
+  "id": "cz05",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "我怀孕五个月了。",
+  "out": "ฉันตั้งครรภ์ได้ห้าเดือนแล้วค่ะ",
+  "ok": true,
+  "s": 0.135
+ },
+ {
+  "id": "cz06",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "昨天开始拉肚子，一天五六次。",
+  "out": "เริ่มมีอาการท้องเสียเมื่อวานนี้ โดยถ่ายวันละห้าถึงหกครั้งค่ะ",
+  "ok": true,
+  "s": 0.197
+ },
+ {
+  "id": "cz07",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "左边胸口疼，喘不上气。",
+  "out": "เจ็บหน้าอกด้านซ้าย หายใจไม่ออกค่ะ",
+  "ok": true,
+  "s": 0.162
+ },
+ {
+  "id": "cz08",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "我可以不做手术吗？",
+  "out": "ฉันสามารถไม่ผ่าตัดได้ไหมค่ะ",
+  "ok": true,
+  "s": 0.136
+ },
+ {
+  "id": "cz09",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "吃了药还是不退烧。",
+  "out": "กินยาแล้วแต่ไข้ยังไม่ลดค่ะ",
+  "ok": true,
+  "s": 0.141
+ },
+ {
+  "id": "cz10",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "请问厕所在哪里？",
+  "out": "ห้องน้ำอยู่ที่ไหนค่ะ",
+  "ok": true,
+  "s": 0.115
+ },
+ {
+  "id": "cz11",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "我妈妈八十岁了，走路不稳。",
+  "out": "แม่ของฉันอายุแปดสิบปีแล้ว เดินไม่มั่นคงค่ะ",
+  "ok": true,
+  "s": 0.168
+ },
+ {
+  "id": "cz12",
+  "set": "clinic",
+  "seen": false,
+  "dir": "zh2th",
+  "text": "需要空腹来抽血吗？",
+  "out": "ต้องอดอาหารก่อนมาเจาะเลือดไหมค่ะ",
+  "ok": true,
+  "s": 0.148
+ },
+ {
+  "id": "kf01",
+  "set": "dialect",
+  "seen": null,
+  "dir": "kaifeng",
+  "text": "恁几个弄啥哩？",
+  "out": "你们几个在干什么？",
+  "ok": true,
+  "s": 0.144
+ },
+ {
+  "id": "kf02",
+  "set": "dialect",
+  "seen": null,
+  "dir": "kaifeng",
+  "text": "这个可得劲。",
+  "out": "这个很舒服。",
+  "ok": true,
+  "s": 0.114
+ },
+ {
+  "id": "kf03",
+  "set": "dialect",
+  "seen": null,
+  "dir": "kaifeng",
+  "text": "夜黑儿我没去。",
+  "out": "昨晚我没去。",
+  "ok": true,
+  "s": 0.122
+ },
+ {
+  "id": "kf04",
+  "set": "dialect",
+  "seen": null,
+  "dir": "kaifeng",
+  "text": "中不中？",
+  "out": "行不行？",
+  "ok": true,
+  "s": 0.114
+ },
+ {
+  "id": "kf05",
+  "set": "dialect",
+  "seen": null,
+  "dir": "kaifeng",
+  "text": "俺不会弄这。",
+  "out": "我不会弄这个。",
+  "ok": true,
+  "s": 0.121
+ },
+ {
+  "id": "kf06",
+  "set": "dialect",
+  "seen": null,
+  "dir": "kaifeng",
+  "text": "今天天气很好，我们一起去公园吧。",
+  "out": "今天天气很好，我们一起去公园吧。",
+  "ok": true,
+  "s": 0.156
+ },
+ {
+  "id": "kf07",
+  "set": "dialect",
+  "seen": null,
+  "dir": "kaifeng",
+  "text": "俺这两天浑身不得劲，头可晕。",
+  "out": "我这两天浑身不舒服，头很晕。",
+  "ok": true,
+  "s": 0.157
+ },
+ {
+  "id": "kf08",
+  "set": "dialect",
+  "seen": null,
+  "dir": "kaifeng",
+  "text": "夜儿个黑了肚子疼得木法睡。",
+  "out": "昨天晚上肚子疼得没法睡。",
+  "ok": true,
+  "s": 0.144
+ },
+ {
+  "id": "kf09",
+  "set": "dialect",
+  "seen": null,
+  "dir": "kaifeng",
+  "text": "恁给俺开点药中不中？",
+  "out": "你给我开点药行不行？",
+  "ok": true,
+  "s": 0.144
+ },
+ {
+  "id": "kf10",
+  "set": "dialect",
+  "seen": null,
+  "dir": "kaifeng",
+  "text": "这药一天吃几回？晌午吃不吃？",
+  "out": "这药一天吃几次？中午吃不吃？",
+  "ok": true,
+  "s": 0.164
+ },
+ {
+  "id": "yue01",
+  "set": "dialect",
+  "seen": null,
+  "dir": "cantonese",
+  "text": "你食咗饭未呀",
+  "out": "你吃饭了吗",
+  "ok": true,
+  "s": 0.114
+ },
+ {
+  "id": "yue02",
+  "set": "dialect",
+  "seen": null,
+  "dir": "cantonese",
+  "text": "佢唔系我嘅朋友",
+  "out": "他不是我的朋友",
+  "ok": true,
+  "s": 0.107
+ },
+ {
+  "id": "yue03",
+  "set": "dialect",
+  "seen": null,
+  "dir": "cantonese",
+  "text": "点解你今日唔返工呀",
+  "out": "为什么你今天不上班呀",
+  "ok": true,
+  "s": 0.127
+ },
+ {
+  "id": "yue04",
+  "set": "dialect",
+  "seen": null,
+  "dir": "cantonese",
+  "text": "呢个系乜嘢嚟㗎",
+  "out": "这个是什么来的",
+  "ok": true,
+  "s": 0.117
+ },
+ {
+  "id": "yue05",
+  "set": "dialect",
+  "seen": null,
+  "dir": "cantonese",
+  "text": "我哋一齐去饮茶啦",
+  "out": "我们一起喝茶吧",
+  "ok": true,
+  "s": 0.113
+ },
+ {
+  "id": "yue06",
+  "set": "dialect",
+  "seen": null,
+  "dir": "cantonese",
+  "text": "唔该晒你，真系好多谢",
+  "out": "谢谢你，真的非常感谢",
+  "ok": true,
+  "s": 0.121
+ },
+ {
+  "id": "zh01",
+  "set": "jelly",
+  "seen": null,
+  "dir": "zh2th",
+  "text": "到我说的很累，他都没什么意见，他的意见只是他答应要帮我做。",
+  "out": "จนฉันพูดจนเหนื่อยมาก เขาก็ยังไม่มีความคิดเห็นอะไร ความเห็นของเขาแค่บอกว่าเขาตกลงจะช่วยฉันทำ",
+  "ok": true,
+  "s": 0.233
+ },
+ {
+  "id": "zh02",
+  "set": "jelly",
+  "seen": null,
+  "dir": "zh2th",
+  "text": "然后就一直听我解释充电桩的内容，差不多两三个小时。",
+  "out": "จากนั้นเขาก็ฟังฉันอธิบายเรื่องสถานีชาร์จไฟไปเรื่อยๆ จนเกือบสองสามชั่วโมงค่ะ",
+  "ok": true,
+  "s": 0.208
+ },
+ {
+  "id": "zh03",
+  "set": "jelly",
+  "seen": null,
+  "dir": "zh2th",
+  "text": "(ตัดออก: มีชื่อบุคคล)",
+  "out": "(ตัดออก)",
+  "ok": true,
+  "s": 0.228
+ },
+ {
+  "id": "zh04",
+  "set": "jelly",
+  "seen": null,
+  "dir": "zh2th",
+  "text": "但是现在问题只是一个，就是速度比较慢。",
+  "out": "แต่ตอนนี้ปัญหามีเพียงอย่างเดียว คือความเร็วค่อนข้างช้าค่ะ",
+  "ok": true,
+  "s": 0.169
+ },
+ {
+  "id": "th01",
+  "set": "jelly",
+  "seen": null,
+  "dir": "th2zh",
+  "text": "การจอดรถที่จุฬาคงต้องจอดค่อนข้างไกลที่ตึกรัฐศาสตร์ แล้วเดินไปอีกนานกว่าจะถึงวิศวะ",
+  "out": "在朱拉隆功大学停车可能需要停在政治学院大楼附近，然后走相当长一段路才能到工程学院。",
+  "ok": true,
+  "s": 0.283
+ },
+ {
+  "id": "th02",
+  "set": "jelly",
+  "seen": null,
+  "dir": "th2zh",
+  "text": "ก็ถือว่าแปลไวดีนะ",
+  "out": "那就算翻译得挺快的了。",
+  "ok": true,
+  "s": 0.142
+ },
+ {
+  "id": "th03",
+  "set": "jelly",
+  "seen": null,
+  "dir": "th2zh",
+  "text": "อาจารย์ที่ไปแนะนำเขาเป็นถึงศาสตราจารย์เลยนะ แต่ก่อนเขายังเป็นรุ่นน้องอยู่เลย",
+  "out": "那位去指导他的老师甚至已经是教授了，但在此之前他还是他的学弟。",
+  "ok": true,
+  "s": 0.196
+ },
+ {
+  "id": "th04",
+  "set": "jelly",
+  "seen": null,
+  "dir": "th2zh",
+  "text": "(ตัดออก: มีชื่อบุคคล)",
+  "out": "(ตัดออก)",
+  "ok": true,
+  "s": 0.236
+ },
+ {
+  "id": "th05",
+  "set": "jelly",
+  "seen": null,
+  "dir": "th2zh",
+  "text": "ผมคิดว่าถ้ามีจุดเด่นสองจุด โดยเฉพาะการไม่ต้องใช้เงินสดมาลงทุน คงจะดีมาก",
+  "out": "我认为如果有两个亮点，特别是无需现金投资，那将非常好。",
+  "ok": true,
+  "s": 0.184
+ }
+]
