@@ -7,6 +7,11 @@ struct Reply: Decodable, Sendable {
     let text: String?
     let lang: String?
     let code: String?
+    // Page A, in `done` (docs/api.md, "ยืนยันก่อนพูด").
+    let confirm: Bool?
+    let back: String?
+    let question: Bool?
+    let warn: [String]?
 }
 
 /// One WebSocket to /v1/session. Frames go out in the order `send` is called, from any thread.

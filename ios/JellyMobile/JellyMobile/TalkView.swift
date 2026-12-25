@@ -59,7 +59,9 @@ struct TalkView: View {
     @ViewBuilder private func layout(_ size: CGSize) -> some View {
         let side = twoWay && size.width >= 700 && size.width > size.height
         let big = size.width >= 700
-        if side {
+        if talk.phase == .confirming, let turn = talk.turn {
+            ConfirmView(turn: turn, big: big, send: { talk.send() }, discard: { talk.discard() })
+        } else if side {
             HStack(spacing: 0) {
                 panels(big: true)
                 Divider()
@@ -183,6 +185,7 @@ struct TalkView: View {
         case .starting: return ("รอปุ่มเปลี่ยนสีก่อนพูด", .muted)
         case .listening, .closing: return ("ปล่อยเมื่อพูดจบ", .ink)
         case .working(let step): return (step, .ink)
+        case .confirming: return ("", .muted)      // ConfirmView is on screen instead
         case .speaking: return ("กดปุ่มเพื่อพูดต่อได้เลย", .muted)
         }
     }

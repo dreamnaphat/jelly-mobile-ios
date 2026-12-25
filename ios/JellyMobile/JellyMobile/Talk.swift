@@ -15,6 +15,10 @@ struct Turn {
     var normalized = ""                              // A.2.1: the same sentence in Mandarin
     var result = ""
     var lang = ""                                    // set when the result is complete
+    var back: String?                                // the result translated back for the speaker
+    var question: Bool?
+    var warnings: [String] = []
+    var approved = false                             // may be spoken: the speaker pressed send
 }
 
 /// Hold to talk: record, transcribe, translate, speak. One utterance at a time.
@@ -27,6 +31,7 @@ final class Talk {
         case listening
         case closing                                 // button released, catching the last syllable
         case working(String)
+        case confirming                              // waiting for the speaker to press send
         case speaking
     }
 
@@ -52,7 +57,8 @@ final class Talk {
     // MARK: Button
 
     func press(_ mode: Mode) {
-        guard held == nil, phase != .starting, phase != .listening, phase != .closing else { return }
+        guard held == nil, phase != .starting, phase != .listening, phase != .closing,
+              phase != .confirming else { return }
         silence()
         watchdog?.cancel()
         held = mode
@@ -178,7 +184,7 @@ final class Talk {
 
     private func receive(_ reply: Reply) {
         guard let id = reply.id, id == turnID else { return }
-        if reply.type == "error" { return fail(id, Self.explain(code: reply.code ?? "")) }
+        if reply.type == "error" { return fail(id, Self.explainCode(reply.code ?? "")) }
         guard case .working = phase else { return }
         let text = reply.text ?? ""
         switch reply.type {
@@ -193,14 +199,24 @@ final class Talk {
             watchdog?.cancel()
             turn?.result = text
             turn?.lang = reply.lang ?? ""
-            return speak()
+            turn?.back = reply.back
+            turn?.question = reply.question
+            turn?.warnings = reply.warn ?? []
+            // Only an explicit false skips the check: a missing field must not be spoken unseen.
+            if reply.confirm == false {
+                turn?.approved = true
+                return speak()
+            }
+            notice = nil
+            phase = .confirming
+            return
         default:
             return
         }
         watch(id)
     }
 
-    private static func explain(code: String) -> String {
+    private static func explainCode(_ code: String) -> String {
         switch code {
         case "empty": return "ไม่ได้ยินคำพูด ลองพูดใกล้ไมค์ขึ้น"
         case "too_long": return "ยาวเกินไป ลองแบ่งพูดเป็นช่วงสั้นลง"
@@ -221,14 +237,30 @@ final class Talk {
         }
     }
 
+    // MARK: Confirm
+
+    /// The speaker has checked the translation: say it.
+    func send() {
+        guard phase == .confirming else { return }
+        turn?.approved = true
+        speak()
+    }
+
+    /// The speaker wants to say it again: forget this one.
+    func discard() {
+        guard phase == .confirming else { return }
+        turn = nil
+        phase = .idle
+    }
+
     // MARK: Voice
 
-    var canReplay: Bool { phase == .idle && turn?.lang.isEmpty == false }
+    var canReplay: Bool { phase == .idle && turn?.approved == true && turn?.lang.isEmpty == false }
 
     func replay() { if canReplay { speak() } }
 
     private func speak() {
-        guard let turn, !turn.lang.isEmpty else { phase = .idle; return }
+        guard let turn, turn.approved, !turn.lang.isEmpty else { phase = .idle; return }
         silence()
         notice = nil
         phase = .speaking
@@ -282,14 +314,16 @@ final class Talk {
         case .starting, .listening, .closing, .speaking:
             abort()
             notice = text
-        case .idle, .working:
+        case .idle, .working, .confirming:
             break
         }
     }
 
     /// Leaving the screen or the app.
     func leave() {
+        let confirming = phase == .confirming
         abort()
+        if confirming { phase = .confirming }        // still there when they come back
         let old = link
         link = nil                                   // so `closed` stays quiet
         old?.close()

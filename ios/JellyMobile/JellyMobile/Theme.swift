@@ -15,6 +15,8 @@ extension Color {
     static let th = Color(hex: 0x2b4a8e)
     static let thText = Color(hex: 0x22407e)
     static let thPanel = Color(hex: 0xe2e8f5)
+    static let warn = Color(hex: 0x8a4600)
+    static let warnPanel = Color(hex: 0xfdecd0)
     static let good = Color(hex: 0x22784a)
 }
 
@@ -29,13 +31,15 @@ struct Card: ViewModifier {
 }
 
 struct WideButton: ButtonStyle {
+    var quiet = false                                // the second choice next to a main button
     @Environment(\.isEnabled) private var enabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 17, weight: .semibold))
-            .foregroundStyle(.white)
+            .foregroundStyle(quiet ? Color.ink : Color.white)
             .frame(maxWidth: .infinity, minHeight: 54)
-            .background(Color.ink.opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.35),
+            .background((quiet ? Color.white : Color.ink).opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.35),
                         in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.ink, lineWidth: quiet ? 1.5 : 0))
     }
 }
