@@ -4,3 +4,7 @@ DEVELOPMENT_TEAM = XXXXXXXXXX
 
 // Only if Xcode says the bundle ID is not available for your team:
 // APP_BUNDLE_ID = com.yourname.jellymobile
+
+// The server's host name, from whoever runs the Mac. The login screen then only asks for the
+// member code. Host name only: "//" starts a comment here, so https:// would cut the line short.
+// SERVER_HOST = server.example.com

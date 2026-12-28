@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Stands in for LINE Login until its channel exists: the address and the key come from whoever runs the Mac.
+/// Stands in for LINE Login until its channel exists: the key comes from whoever runs the Mac,
+/// and so does the address when the build has none.
 struct LoginView: View {
     @Environment(AppModel.self) private var app
     @State private var address = ""
@@ -16,12 +17,14 @@ struct LoginView: View {
                 Text("วุ้นแปลภาษา").font(.system(size: 32, weight: .bold)).padding(.top, 14)
                 Text("แปลไทย ↔ จีน ทันทีที่พูดจบ").foregroundStyle(Color.muted).padding(.bottom, 24)
 
-                field("ที่อยู่เซิร์ฟเวอร์") {
-                    TextField("https://…", text: $address)
-                        .keyboardType(.URL)
-                        .textContentType(.URL)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
+                if AppModel.builtInAddress == nil {
+                    field("ที่อยู่เซิร์ฟเวอร์") {
+                        TextField("https://…", text: $address)
+                            .keyboardType(.URL)
+                            .textContentType(.URL)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                    }
                 }
                 field("รหัสสมาชิก") {
                     SecureField("รหัสที่ได้จากผู้ดูแล", text: $key)

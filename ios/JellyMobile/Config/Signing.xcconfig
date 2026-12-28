@@ -2,4 +2,6 @@
 // to Local.xcconfig (git-ignored) and set them there.
 DEVELOPMENT_TEAM =
 APP_BUNDLE_ID = com.jellymobile.app
+// Empty: the login screen asks for the address.
+SERVER_HOST =
 #include? "Local.xcconfig"

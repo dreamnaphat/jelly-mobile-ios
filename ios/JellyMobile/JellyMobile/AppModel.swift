@@ -18,7 +18,14 @@ final class AppModel {
     private(set) var voiceChoice: [String: String] =
         UserDefaults.standard.dictionary(forKey: "voiceChoice") as? [String: String] ?? [:]
 
-    var savedAddress: String { UserDefaults.standard.string(forKey: "serverAddress") ?? "" }
+    /// Set at build time by SERVER_HOST in Config/Local.xcconfig. Nil: the login screen asks for the address.
+    static let builtInAddress: String? = {
+        guard let host = Bundle.main.object(forInfoDictionaryKey: "ServerHost") as? String, host.contains(".") else { return nil }
+        return "https://" + host
+    }()
+
+    /// The built-in address wins, so an update of the app can move everyone to a new one.
+    var savedAddress: String { Self.builtInAddress ?? UserDefaults.standard.string(forKey: "serverAddress") ?? "" }
 
     /// At launch, and from the retry button.
     func restore() async {
