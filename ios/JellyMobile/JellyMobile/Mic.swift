@@ -8,11 +8,30 @@ func activateAudioSession() throws {
     try session.setActive(true)
 }
 
+/// Loudness in dB below full scale. A constant offset, common in cheap interfaces, does not count.
+func loudness(_ samples: some Sequence<Float>) -> Float {
+    var sum: Float = 0, squares: Float = 0, n: Float = 0
+    for x in samples {
+        sum += x
+        squares += x * x
+        n += 1
+    }
+    guard n > 0 else { return noSound }
+    let mean = sum / n
+    return max(noSound, 10 * log10(max(squares / n - mean * mean, 1e-12)))
+}
+
+let noSound: Float = -120
+
 /// The tap runs on an audio thread, so nothing here is MainActor.
 final class Mic: @unchecked Sendable {
     private var engine: AVAudioEngine?
     private let lock = NSLock()
     private var seconds = 0.0
+    private var loud = noSound
+
+    /// Of the last piece of sound, in dB.
+    var level: Float { lock.withLock { loud } }
 
     func start(_ take: Take) throws {
         try activateAudioSession()
@@ -25,7 +44,13 @@ final class Mic: @unchecked Sendable {
         lock.withLock { seconds = 0 }
         engine.inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, _ in
             guard let self else { return }
-            self.lock.withLock { self.seconds += Double(buffer.frameLength) / format.sampleRate }
+            let now = buffer.floatChannelData.map {
+                loudness(UnsafeBufferPointer(start: $0[0], count: Int(buffer.frameLength)))
+            } ?? noSound
+            self.lock.withLock {
+                self.seconds += Double(buffer.frameLength) / format.sampleRate
+                self.loud = now
+            }
             take.feed(buffer)
         }
         engine.prepare()
@@ -44,7 +69,10 @@ final class Mic: @unchecked Sendable {
         engine?.inputNode.removeTap(onBus: 0)
         engine?.stop()
         engine = nil
-        return lock.withLock { seconds }
+        return lock.withLock {
+            loud = noSound
+            return seconds
+        }
     }
 }
 
@@ -67,7 +95,20 @@ final class Take: @unchecked Sendable {
         self.live = live
     }
 
-    var audio: [Data] { lock.withLock { kept } }
+    /// The whole sentence, after the last `feed`. Nil when the Mac has to listen to the recording:
+    /// no recognizer, nothing heard, an error or half a sentence.
+    func sentence() async -> String? {
+        guard let recognizer, let text = try? await recognizer.finish() else { return nil }
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty || recognizer.endedEarly ? nil : trimmed
+    }
+
+    /// The kept recording, as one utterance.
+    func send(to link: Link) {
+        link.start(id, mode)
+        lock.withLock { kept }.forEach(link.audio)
+        link.end(id)
+    }
 
     func feed(_ buffer: AVAudioPCMBuffer) {
         recognizer?.feed(buffer)

@@ -1,5 +1,4 @@
 import AVFoundation
-import Combine
 import SwiftUI
 import UIKit
 
@@ -33,27 +32,17 @@ struct TalkView: View {
                 if now == .background { talk.leave() }
                 if now == .active { talk.warmUp() }
             }
-            .onReceive(Self.interruptions) { interruption($0) }
-            .onReceive(Self.routeChanges) { routeChange($0) }
+            .onReceive(AudioEvents.interruptions) { interruption($0) }
+            .onReceive(AudioEvents.routeChanges) { routeChange($0) }
     }
 
-    private static let interruptions = NotificationCenter.default
-        .publisher(for: AVAudioSession.interruptionNotification).receive(on: DispatchQueue.main)
-    private static let routeChanges = NotificationCenter.default
-        .publisher(for: AVAudioSession.routeChangeNotification).receive(on: DispatchQueue.main)
-
     private func interruption(_ note: Notification) {
-        guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-              AVAudioSession.InterruptionType(rawValue: raw) == .began else { return }
-        talk.interrupted("มีสายเข้าหรือแอปอื่นใช้เสียง ลองพูดใหม่อีกครั้ง")
+        if AudioEvents.interruption(note) == .began { talk.interrupted(AudioEvents.interruptedText) }
     }
 
     private func routeChange(_ note: Notification) {
         readOutput()
-        guard let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
-              let reason = AVAudioSession.RouteChangeReason(rawValue: raw),
-              reason == .newDeviceAvailable || reason == .oldDeviceUnavailable else { return }
-        talk.interrupted("ไมค์หรือลำโพงเปลี่ยน ลองพูดใหม่อีกครั้ง")
+        if AudioEvents.deviceChanged(note) { talk.interrupted(AudioEvents.deviceText) }
     }
 
     @ViewBuilder private func layout(_ size: CGSize) -> some View {
@@ -111,7 +100,7 @@ struct TalkView: View {
     @ViewBuilder private func panels(big: Bool) -> some View {
         VStack(spacing: 0) {
             if twoWay {
-                let fromThai = shown == .thaiToMandarin
+                let fromThai = shown.speaksThai
                 panel(title: fromThai ? "普通话 · จีนกลาง" : "开封话 · ไคเฟิง",
                       text: fromThai ? talk.turn?.result : talk.turn?.source,
                       sub: fromThai ? nil : talk.turn?.normalized,
@@ -178,10 +167,29 @@ struct TalkView: View {
 
     // MARK: Controls
 
+    private var hint: some View {
+        TalkHint(talk: talk, idle: twoWay ? "กดค้างปุ่มของภาษาที่จะพูด" : "กดค้างเพื่อพูด ปล่อยเมื่อพูดจบ")
+    }
+
+    private var speakerName: some View {
+        Label("เสียงออก: \(output)", systemImage: "speaker.wave.1")
+            .font(.system(size: 13)).foregroundStyle(Color.muted)
+    }
+
+    private func button(_ mode: Mode, size: CGFloat) -> some View {
+        ModeButton(talk: talk, mode: mode, title: mode.speaksThai ? "พูดไทย" : "พูดไคเฟิง", size: size)
+    }
+}
+
+/// What to do now, or what went wrong.
+struct TalkHint: View {
+    let talk: Talk
+    let idle: String
+
     private var message: (text: String, color: Color) {
         if let notice = talk.notice { return (notice, .zhText) }
         switch talk.phase {
-        case .idle: return (twoWay ? "กดค้างปุ่มของภาษาที่จะพูด" : "กดค้างเพื่อพูด ปล่อยเมื่อพูดจบ", .muted)
+        case .idle: return (idle, .muted)
         case .starting: return ("รอปุ่มเปลี่ยนสีก่อนพูด", .muted)
         case .listening, .closing: return ("ปล่อยเมื่อพูดจบ", .ink)
         case .working(let step): return (step, .ink)
@@ -190,10 +198,10 @@ struct TalkView: View {
         }
     }
 
-    private var hint: some View {
+    var body: some View {
         VStack(spacing: 4) {
             Text(message.text).foregroundStyle(message.color)
-            if twoWay && talk.thaiOnMac {
+            if talk.thaiOnMac {                      // only ever set by a Thai button
                 Text("ครั้งนี้ส่งเสียงไทยไปถอดที่แมคของเรา")
                     .font(.system(size: 12)).foregroundStyle(Color.muted)
             }
@@ -203,26 +211,23 @@ struct TalkView: View {
         .frame(minHeight: 40)
         .padding(.horizontal, 16)
     }
+}
 
-    private var speakerName: some View {
-        Label("เสียงออก: \(output)", systemImage: "speaker.wave.1")
-            .font(.system(size: 13)).foregroundStyle(Color.muted)
-    }
+/// The hold-to-talk button of one mode.
+struct ModeButton: View {
+    let talk: Talk
+    let mode: Mode
+    let title: String
+    let size: CGFloat
 
-    private func button(_ mode: Mode, size: CGFloat) -> some View {
+    var body: some View {
         let live = talk.held == mode && talk.phase == .listening
-        let thai = mode == .thaiToMandarin
-        let subtitle = switch mode {
-        case .kaifengToMandarin: "→ จีนกลาง"
-        case .kaifengToThai: "A.2.1 → ไทย"
-        case .thaiToMandarin: "A.2.2 → จีนกลาง"
-        }
-        return TalkButton(title: live ? "กำลังฟัง…" : (thai ? "พูดไทย" : "พูดไคเฟิง"),
-                          subtitle: subtitle, size: size,
-                          color: thai ? .th : .zh, halo: thai ? .thPanel : .zhPanel, live: live,
-                          waiting: talk.held == mode && talk.phase == .starting,
-                          press: { talk.press(mode) }, release: { talk.release(mode) },
-                          toggle: { talk.held == mode ? talk.release(mode) : talk.press(mode) })
+        let thai = mode.speaksThai
+        TalkButton(title: live ? "กำลังฟัง…" : title, subtitle: mode.direction, size: size,
+                   color: thai ? .th : .zh, halo: thai ? .thPanel : .zhPanel, live: live,
+                   waiting: talk.held == mode && talk.phase == .starting,
+                   press: { talk.press(mode) }, release: { talk.release(mode) },
+                   toggle: { talk.held == mode ? talk.release(mode) : talk.press(mode) })
     }
 }
 

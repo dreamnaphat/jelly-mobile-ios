@@ -4,6 +4,23 @@ import AVFoundation
 @MainActor
 final class Speaker {
     private var current: Playback?
+    private var device: DeviceVoice?
+
+    /// A translation: from the Mac, or with the device's own voice when the mode wants that.
+    func say(_ text: String, lang: String, mode: Mode, app: AppModel) async throws {
+        try Task.checkCancellation()
+        if lang == "zh", mode.chineseOnDevice, let voice = DeviceVoice.chinese {
+            stop()
+            try activateAudioSession()
+            let device = self.device ?? DeviceVoice()
+            self.device = device
+            return await device.say(text, voice)
+        }
+        guard let server = app.server else { throw ServerError.unauthorized }
+        let voice = try await app.voice(for: lang)
+        try Task.checkCancellation()
+        try await play(try speechPieces(text).map { try server.speech($0, voice: voice.id) })
+    }
 
     func play(_ requests: [URLRequest]) async throws {
         stop()
@@ -19,6 +36,7 @@ final class Speaker {
     func stop() {
         current?.stop()
         current = nil
+        device?.stop()
     }
 }
 
