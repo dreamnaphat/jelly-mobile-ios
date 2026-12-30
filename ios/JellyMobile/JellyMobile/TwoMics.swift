@@ -32,6 +32,13 @@ final class TwoMics: @unchecked Sendable {
         return session.currentRoute.inputs.contains { $0.portType == .usbAudio } && session.inputNumberOfChannels >= 2
     }
 
+    /// The USB audio device that is plugged in, whether or not it can be used. Needs an active session.
+    static var device: (name: String, inputs: Int)? {
+        let session = AVAudioSession.sharedInstance()
+        guard let port = session.availableInputs?.first(where: { $0.portType == .usbAudio }) else { return nil }
+        return (port.portName, session.maximumInputNumberOfChannels)
+    }
+
     /// Page A and the buttons go back to whatever input the system prefers.
     static func release() { try? AVAudioSession.sharedInstance().setPreferredInput(nil) }
 

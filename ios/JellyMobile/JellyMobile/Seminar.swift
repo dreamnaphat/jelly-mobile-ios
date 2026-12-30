@@ -5,11 +5,21 @@ import Observation
 /// without one the screen has two hold-to-talk buttons. Plugging in or out switches between them.
 @MainActor @Observable
 final class Seminar {
+    /// The audio interface, for the line at the top of the screen.
+    enum Interface: Equatable {
+        case checking
+        case absent
+        case ready(String)
+        case oneInput(String)
+        case failed(String)
+    }
+
     let transcript: Transcript
     let talk: Talk                                   // the buttons
     let lanes: [Lane]                                // Thai, Mandarin; `mic` says which input
     private(set) var settings: MicSettings
     private(set) var wired = false
+    private(set) var interface: Interface = .checking
     private(set) var notice: String?
 
     @ObservationIgnored let mics = TwoMics()
@@ -106,6 +116,9 @@ final class Seminar {
         mics.apply(new)
         guard swap else { return }
         for lane in lanes { lane.mic = 3 - lane.mic }
+        let first = lanes[0].heard                   // belongs to the input, not to the language
+        lanes[0].heard = lanes[1].heard
+        lanes[1].heard = first
         if wired {                                   // connect each input to the other lane
             mics.stop()
             check()
@@ -136,10 +149,22 @@ final class Seminar {
                 try await Task.sleep(for: .milliseconds(250))
                 found = try TwoMics.select()
             }
-            if found == true { try await listen() } else { useButtons() }
+            let device = TwoMics.device
+            if found == true {
+                try await listen()
+                interface = .ready(device?.name ?? "audio interface")
+            } else {
+                useButtons()
+                if let device {
+                    interface = device.inputs < 2 ? .oneInput(device.name) : .failed(device.name)
+                } else {
+                    interface = .absent
+                }
+            }
         } catch {
             if Task.isCancelled { return }
             // While wired, `restartIfStopped` keeps trying.
+            interface = TwoMics.device.map { .failed($0.name) } ?? .absent
             notice = (wired ? "ไมค์หยุด กำลังลองเปิดใหม่: " : "ใช้ audio interface ไม่ได้: ") + explain(error)
         }
     }
@@ -162,6 +187,7 @@ final class Seminar {
             halt("หยุดเพราะถอด audio interface")
             wired = false
         }
+        for lane in lanes { lane.heard = false }
         notice = nil
         TwoMics.release()
         talk.warmUp()

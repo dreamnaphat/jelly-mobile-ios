@@ -27,9 +27,10 @@ struct MicSettingsView: View {
 
     private var now: some View {
         Section {
+            InterfaceStatus(interface: seminar.interface)
             if seminar.wired {
                 ForEach(seminar.lanes.sorted { $0.mic < $1.mic }, id: \.mic) { lane in
-                    MeterRow(mode: lane.mode, mic: lane.mic, mark: seminar.settings.start) {
+                    MeterRow(mode: lane.mode, mic: lane.mic, heard: lane.heard, mark: seminar.settings.start) {
                         seminar.mics.state(lane.mic - 1)
                     }
                     .frame(minHeight: 32)
@@ -38,7 +39,7 @@ struct MicSettingsView: View {
                     LabeledContent("เสียงแปลออกทาง", value: Self.output)
                 }
             } else {
-                Text("ยังไม่ได้ต่อ audio interface 2 ช่อง ตั้งค่าไว้ก่อนได้ จะมีผลเมื่อต่อแล้ว")
+                Text("ตั้งค่าไว้ก่อนได้ จะมีผลเมื่อต่อ interface แล้ว")
                     .foregroundStyle(Color.muted)
             }
         } header: {

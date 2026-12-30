@@ -52,10 +52,11 @@ struct SeminarView: View {
     }
 
     private var meters: some View {
-        VStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 10) {
+            InterfaceStatus(interface: seminar.interface)
             ForEach(seminar.lanes.sorted { $0.mic < $1.mic }, id: \.mic) { lane in
                 if seminar.wired {
-                    MeterRow(mode: lane.mode, mic: lane.mic) { seminar.mics.state(lane.mic - 1) }
+                    MeterRow(mode: lane.mode, mic: lane.mic, heard: lane.heard) { seminar.mics.state(lane.mic - 1) }
                 } else {
                     buttonMeter(lane.mode)
                 }
@@ -95,10 +96,35 @@ struct SeminarView: View {
     }
 }
 
+/// Whether an audio interface is plugged in, and why it is not used when it is not.
+struct InterfaceStatus: View {
+    let interface: Seminar.Interface
+
+    private var status: (text: String, color: Color) {
+        switch interface {
+        case .checking: return ("กำลังตรวจ audio interface…", .muted)
+        case .absent: return ("ยังไม่ได้ต่อ audio interface · ใช้ปุ่มบนจอแทน", .muted)
+        case .ready(let name): return ("ต่อแล้ว: \(name) · 2 ช่อง", .good)
+        case .oneInput(let name): return ("\(name) มีช่องเดียว ต้องใช้แบบ 2 ช่อง", .warn)
+        case .failed(let name): return ("\(name) ต่ออยู่ แต่ยังใช้ 2 ช่องไม่ได้", .warn)
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Circle().fill(status.color).frame(width: 8, height: 8).accessibilityHidden(true)
+            Text(status.text).fixedSize(horizontal: false, vertical: true)
+        }
+        .font(.system(size: 13, weight: .semibold))
+        .foregroundStyle(status.color)
+    }
+}
+
 /// Label, loudness and state of one microphone. `read` gives the loudness in dB and whether someone is speaking.
 struct MeterRow: View {
     let mode: Mode
     let mic: Int?
+    var heard = true                                 // false: nobody has spoken into it yet
     var mark: Float? = nil                           // dB: where a sentence starts, on the settings screen
     let read: () -> (level: Float, speaking: Bool)
 
@@ -119,10 +145,12 @@ struct MeterRow: View {
                 }
                 .frame(height: 6)
                 .accessibilityHidden(true)
-                Text(now.speaking ? "กำลังพูด" : "รอ")
+                Text(now.speaking ? "กำลังพูด" : (heard ? "รอ" : "ยังไม่ได้ยินเสียง"))
                     .font(.system(size: 12, weight: now.speaking ? .bold : .regular))
-                    .foregroundStyle(now.speaking ? (mode.speaksThai ? Color.thText : Color.zhText) : Color.muted)
-                    .frame(width: 56, alignment: .trailing)
+                    .foregroundStyle(now.speaking ? (mode.speaksThai ? Color.thText : Color.zhText) : (heard ? Color.muted : Color.warn))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .frame(width: mic == nil ? 56 : 92, alignment: .trailing)
             }
         }
     }

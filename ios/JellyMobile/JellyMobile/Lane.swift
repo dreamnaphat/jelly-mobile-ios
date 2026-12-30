@@ -9,6 +9,9 @@ final class Lane {
     var mic: Int                                     // 1 or 2: the input of the interface
     /// The last Thai sentence went to the Mac as audio, because this device could not transcribe it.
     private(set) var thaiOnMac = false
+    /// Someone has spoken into this input since the interface was plugged in. The app cannot see
+    /// whether a microphone is plugged into the interface: a missing one is just silent.
+    var heard = false
 
     /// A finished translation and its language.
     @ObservationIgnored var onResult: (String, String) -> Void = { _, _ in }
@@ -72,6 +75,7 @@ final class Lane {
     }
 
     private func open() async {
+        heard = true
         let recognizer = await mode.speaksThai ? ThaiRecognizer.make() : nil
         guard !Task.isCancelled else {
             recognizer?.cancel()
