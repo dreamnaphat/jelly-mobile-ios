@@ -7,7 +7,8 @@ import Observation
 final class Seminar {
     let transcript: Transcript
     let talk: Talk                                   // the buttons
-    let lanes: [Lane]                                // input 1, input 2
+    let lanes: [Lane]                                // Thai, Mandarin; `mic` says which input
+    private(set) var settings: MicSettings
     private(set) var wired = false
     private(set) var notice: String?
 
@@ -23,11 +24,13 @@ final class Seminar {
 
     init(app: AppModel) {
         let transcript = Transcript()
+        let settings = MicSettings.load()
+        self.settings = settings
         self.app = app
         self.transcript = transcript
         talk = Talk(app: app, transcript: transcript)
-        lanes = [Lane(.seminarToMandarin, mic: 1, app: app, transcript: transcript),
-                 Lane(.seminarToThai, mic: 2, app: app, transcript: transcript)]
+        lanes = [Lane(.seminarToMandarin, mic: settings.swapped ? 2 : 1, app: app, transcript: transcript),
+                 Lane(.seminarToThai, mic: settings.swapped ? 1 : 2, app: app, transcript: transcript)]
         for lane in lanes {
             let mode = lane.mode
             lane.onResult = { [weak self] text, lang in self?.say(text, lang, mode) }
@@ -95,6 +98,20 @@ final class Seminar {
         check()
     }
 
+    /// From the settings screen; takes effect at once.
+    func apply(_ new: MicSettings) {
+        let swap = new.swapped != settings.swapped
+        settings = new
+        new.save()
+        mics.apply(new)
+        guard swap else { return }
+        for lane in lanes { lane.mic = 3 - lane.mic }
+        if wired {                                   // connect each input to the other lane
+            mics.stop()
+            check()
+        }
+    }
+
     // MARK: Wired or buttons
 
     private func check() {
@@ -134,10 +151,10 @@ final class Seminar {
         await ThaiRecognizer.authorize()             // now, not in the middle of the first sentence
         try Task.checkCancellation()
         talk.leave()
-        let sentences = try mics.start()
+        let sentences = try mics.start(settings)
         wired = true
         notice = nil
-        for (lane, events) in zip(lanes, sentences) { lane.listen(to: events) }
+        for lane in lanes { lane.listen(to: sentences[lane.mic - 1]) }
     }
 
     private func useButtons() {

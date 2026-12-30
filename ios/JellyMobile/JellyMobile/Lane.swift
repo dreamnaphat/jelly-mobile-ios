@@ -6,7 +6,7 @@ import Observation
 @MainActor @Observable
 final class Lane {
     let mode: Mode
-    let mic: Int
+    var mic: Int                                     // 1 or 2: the input of the interface
     /// The last Thai sentence went to the Mac as audio, because this device could not transcribe it.
     private(set) var thaiOnMac = false
 

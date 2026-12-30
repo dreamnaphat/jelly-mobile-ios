@@ -4,6 +4,7 @@ import UIKit
 /// B.2: Thai and Mandarin, spoken aloud as soon as it is translated.
 struct SeminarView: View {
     @State private var seminar: Seminar
+    @State private var adjusting = false
     @Environment(\.scenePhase) private var scene
 
     init(app: AppModel) { _seminar = State(initialValue: Seminar(app: app)) }
@@ -28,6 +29,12 @@ struct SeminarView: View {
         .background(Color.paper.ignoresSafeArea())
         .navigationTitle("B.2 สัมมนา")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("ตั้งค่าไมค์", systemImage: "slider.horizontal.3") { adjusting = true }
+            }
+        }
+        .sheet(isPresented: $adjusting) { MicSettingsView(seminar: seminar) }
         .onAppear {
             seminar.enter()
             UIApplication.shared.isIdleTimerDisabled = true
@@ -46,9 +53,9 @@ struct SeminarView: View {
 
     private var meters: some View {
         VStack(spacing: 10) {
-            ForEach(Array(seminar.lanes.enumerated()), id: \.offset) { channel, lane in
+            ForEach(seminar.lanes.sorted { $0.mic < $1.mic }, id: \.mic) { lane in
                 if seminar.wired {
-                    MeterRow(mode: lane.mode, mic: lane.mic) { seminar.mics.state(channel) }
+                    MeterRow(mode: lane.mode, mic: lane.mic) { seminar.mics.state(lane.mic - 1) }
                 } else {
                     buttonMeter(lane.mode)
                 }
@@ -92,6 +99,7 @@ struct SeminarView: View {
 struct MeterRow: View {
     let mode: Mode
     let mic: Int?
+    var mark: Float? = nil                           // dB: where a sentence starts, on the settings screen
     let read: () -> (level: Float, speaking: Bool)
 
     var body: some View {
@@ -104,6 +112,10 @@ struct MeterRow: View {
                     Capsule().fill(Color.line)
                     Capsule().fill(now.speaking ? (mode.speaksThai ? Color.th : Color.zh) : Color.muted)
                         .frame(width: space.size.width * share(now.level))
+                    if let mark {
+                        Color.ink.frame(width: 2, height: 18)
+                            .offset(x: space.size.width * share(mark) - 1, y: -6)
+                    }
                 }
                 .frame(height: 6)
                 .accessibilityHidden(true)

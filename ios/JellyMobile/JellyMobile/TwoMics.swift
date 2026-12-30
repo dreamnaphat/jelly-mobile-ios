@@ -43,7 +43,7 @@ final class TwoMics: @unchecked Sendable {
     }
 
     /// The sentences of input 1 and of input 2. After `select` returned true.
-    func start() throws -> [AsyncStream<MicEvent>] {
+    func start(_ settings: MicSettings) throws -> [AsyncStream<MicEvent>] {
         stop()
         let engine = AVAudioEngine()
         let format = engine.inputNode.outputFormat(forBus: 0)
@@ -53,7 +53,7 @@ final class TwoMics: @unchecked Sendable {
         }
         let pairs = (0..<2).map { _ in AsyncStream<MicEvent>.makeStream() }
         let outlets = pairs.map { $0.continuation }
-        lock.withLock { gates = [MicGate(rate: format.sampleRate), MicGate(rate: format.sampleRate)] }
+        lock.withLock { gates = (0..<2).map { _ in MicGate(rate: format.sampleRate, settings: settings) } }
         engine.inputNode.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, _ in
             guard let self, let data = buffer.floatChannelData else { return }
             let step = buffer.stride
@@ -82,6 +82,12 @@ final class TwoMics: @unchecked Sendable {
         self.engine = engine
         self.outlets = outlets
         return pairs.map { $0.stream }
+    }
+
+    func apply(_ settings: MicSettings) {
+        lock.withLock {
+            for channel in gates.indices { gates[channel].settings = settings }
+        }
     }
 
     func stop() {
