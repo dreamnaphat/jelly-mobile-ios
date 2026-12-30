@@ -14,11 +14,16 @@ final class ThaiRecognizer: @unchecked Sendable {
     private var early = false
 
     /// Asks for permission the first time.
-    static func make() async -> ThaiRecognizer? {
+    @discardableResult
+    static func authorize() async -> Bool {
         let status = await withCheckedContinuation { c in
             SFSpeechRecognizer.requestAuthorization { c.resume(returning: $0) }
         }
-        guard status == .authorized,
+        return status == .authorized
+    }
+
+    static func make() async -> ThaiRecognizer? {
+        guard await authorize(),
               let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "th-TH")),
               recognizer.isAvailable, recognizer.supportsOnDeviceRecognition else { return nil }
         return ThaiRecognizer(recognizer)

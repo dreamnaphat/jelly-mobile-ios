@@ -1,52 +1,58 @@
-import AVFoundation
 import SwiftUI
 import UIKit
 
 /// B.2: Thai and Mandarin, spoken aloud as soon as it is translated.
 struct SeminarView: View {
-    @State private var transcript: Transcript
-    @State private var talk: Talk
+    @State private var seminar: Seminar
     @Environment(\.scenePhase) private var scene
 
-    init(app: AppModel) {
-        let transcript = Transcript()
-        _transcript = State(initialValue: transcript)
-        _talk = State(initialValue: Talk(app: app, transcript: transcript))
-    }
+    init(app: AppModel) { _seminar = State(initialValue: Seminar(app: app)) }
+
+    private var talk: Talk { seminar.talk }
 
     var body: some View {
         VStack(spacing: 0) {
             meters
-            TranscriptView(lines: transcript.lines)
-            buttons
+            TranscriptView(lines: seminar.transcript.lines)
+            VStack(spacing: 8) {
+                if let notice = seminar.notice {
+                    Text(notice).font(.system(size: 14)).foregroundStyle(Color.zhText).multilineTextAlignment(.center)
+                }
+                if seminar.wired { footer } else { buttons }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity)
+            .overlay(alignment: .top) { Color.line.frame(height: 1) }
         }
         .background(Color.paper.ignoresSafeArea())
         .navigationTitle("B.2 สัมมนา")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
-            talk.warmUp()
+            seminar.enter()
             UIApplication.shared.isIdleTimerDisabled = true
         }
         .onDisappear {
-            talk.leave()
+            seminar.leave()
             UIApplication.shared.isIdleTimerDisabled = false
         }
         .onChange(of: scene) { _, now in
-            if now == .background { talk.leave() }
-            if now == .active { talk.warmUp() }
+            if now == .background { seminar.leave() }
+            if now == .active { seminar.enter() }
         }
-        .onReceive(AudioEvents.interruptions) { note in
-            if AudioEvents.interruption(note) == .began { talk.interrupted(AudioEvents.interruptedText) }
-        }
-        .onReceive(AudioEvents.routeChanges) { note in
-            if AudioEvents.deviceChanged(note) { talk.interrupted(AudioEvents.deviceText) }
-        }
+        .onReceive(AudioEvents.interruptions) { seminar.interruption(AudioEvents.interruption($0)) }
+        .onReceive(AudioEvents.routeChanges) { if AudioEvents.deviceChanged($0) { seminar.deviceChanged() } }
     }
 
     private var meters: some View {
         VStack(spacing: 10) {
-            meter(.seminarToMandarin)
-            meter(.seminarToThai)
+            ForEach(Array(seminar.lanes.enumerated()), id: \.offset) { channel, lane in
+                if seminar.wired {
+                    MeterRow(mode: lane.mode, mic: lane.mic) { seminar.mics.state(channel) }
+                } else {
+                    buttonMeter(lane.mode)
+                }
+            }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -54,26 +60,31 @@ struct SeminarView: View {
         .overlay(alignment: .bottom) { Color.line.frame(height: 1) }
     }
 
-    private func meter(_ mode: Mode) -> some View {
+    private func buttonMeter(_ mode: Mode) -> some View {
         let live = talk.held == mode && talk.phase == .listening
         return MeterRow(mode: mode, mic: nil) { (live ? talk.level : noSound, live) }
     }
 
-    private var buttons: some View {
-        VStack(spacing: 14) {
-            TalkHint(talk: talk, idle: "กดค้างปุ่มของภาษาที่จะพูด")
-            HStack(spacing: 32) {
-                button(.seminarToMandarin, "พูดไทย")
-                button(.seminarToThai, "พูดจีนกลาง")
-            }
+    @ViewBuilder private var footer: some View {
+        if seminar.lanes.contains(where: { $0.thaiOnMac }) {
+            Text("ประโยคไทยล่าสุดส่งเสียงไปถอดที่แมคของเรา").font(.system(size: 12)).foregroundStyle(Color.muted)
         }
-        .padding(.vertical, 14)
-        .frame(maxWidth: .infinity)
-        .overlay(alignment: .top) { Color.line.frame(height: 1) }
+        HStack(spacing: 10) {
+            Text("ผู้พูดกดสวิตช์ที่ตัวไมค์ ไม่มีปุ่มพูดบนจอ")
+            Spacer(minLength: 0)
+            Text("interface · 2 ช่อง").fixedSize()
+        }
+        .font(.system(size: 12))
+        .foregroundStyle(Color.muted)
     }
 
-    private func button(_ mode: Mode, _ title: String) -> some View {
-        ModeButton(talk: talk, mode: mode, title: title, size: 116)
+    @ViewBuilder private var buttons: some View {
+        TalkHint(talk: talk, idle: "กดค้างปุ่มของภาษาที่จะพูด")
+        HStack(spacing: 32) {
+            ModeButton(talk: talk, mode: .seminarToMandarin, title: "พูดไทย", size: 116)
+            ModeButton(talk: talk, mode: .seminarToThai, title: "พูดจีนกลาง", size: 116)
+        }
+        .padding(.vertical, 8)                       // the halo of a pressed button
     }
 }
 

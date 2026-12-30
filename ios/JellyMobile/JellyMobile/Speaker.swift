@@ -5,13 +5,18 @@ import AVFoundation
 final class Speaker {
     private var current: Playback?
     private var device: DeviceVoice?
+    private let ownsSession: Bool
+
+    /// `ownsSession` false: the microphones are already running and have set the audio session up.
+    /// Setting it again could make them stop.
+    init(ownsSession: Bool = true) { self.ownsSession = ownsSession }
 
     /// A translation: from the Mac, or with the device's own voice when the mode wants that.
     func say(_ text: String, lang: String, mode: Mode, app: AppModel) async throws {
         try Task.checkCancellation()
         if lang == "zh", mode.chineseOnDevice, let voice = DeviceVoice.chinese {
             stop()
-            try activateAudioSession()
+            if ownsSession { try activateAudioSession() }
             let device = self.device ?? DeviceVoice()
             self.device = device
             return await device.say(text, voice)
@@ -24,7 +29,7 @@ final class Speaker {
 
     func play(_ requests: [URLRequest]) async throws {
         stop()
-        let playback = Playback()
+        let playback = Playback(ownsSession: ownsSession)
         current = playback
         defer {
             playback.stop()
@@ -46,6 +51,9 @@ private final class Playback: @unchecked Sendable {
     private let lock = NSLock()
     private var stopped = false
     private var format: AVAudioFormat?
+    private let ownsSession: Bool
+
+    init(ownsSession: Bool) { self.ownsSession = ownsSession }
 
     /// Returns when the last sound has been heard.
     func run(_ requests: [URLRequest]) async throws {
@@ -91,7 +99,7 @@ private final class Playback: @unchecked Sendable {
         try lock.withLock {
             guard !stopped else { throw CancellationError() }
             guard self.format == nil else { return }
-            try activateAudioSession()
+            if ownsSession { try activateAudioSession() }
             engine.attach(player)
             engine.connect(player, to: engine.mainMixerNode, format: format)
             try engine.start()
