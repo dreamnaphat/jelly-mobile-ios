@@ -30,7 +30,8 @@ struct MicSettingsView: View {
             InterfaceStatus(interface: seminar.interface)
             if seminar.wired {
                 ForEach(seminar.lanes.sorted { $0.mic < $1.mic }, id: \.mic) { lane in
-                    MeterRow(mode: lane.mode, mic: lane.mic, heard: lane.heard, mark: seminar.settings.start) {
+                    MeterRow(mode: lane.mode, mic: lane.mic, name: seminar.inputNames[lane.mic - 1],
+                             heard: lane.heard, mark: seminar.settings.start) {
                         seminar.mics.state(lane.mic - 1)
                     }
                     .frame(minHeight: 32)

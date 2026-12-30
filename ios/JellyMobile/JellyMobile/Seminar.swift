@@ -20,6 +20,7 @@ final class Seminar {
     private(set) var settings: MicSettings
     private(set) var wired = false
     private(set) var interface: Interface = .checking
+    private(set) var inputNames = ["ไมค์ 1", "ไมค์ 2"]
     private(set) var notice: String?
 
     @ObservationIgnored let mics = TwoMics()
@@ -177,6 +178,7 @@ final class Seminar {
         try Task.checkCancellation()
         talk.leave()
         let sentences = try mics.start(settings)
+        inputNames = TwoMics.inputNames
         wired = true
         notice = nil
         for lane in lanes { lane.listen(to: sentences[lane.mic - 1]) }

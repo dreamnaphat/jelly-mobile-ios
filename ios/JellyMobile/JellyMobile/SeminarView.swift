@@ -56,7 +56,7 @@ struct SeminarView: View {
             InterfaceStatus(interface: seminar.interface)
             ForEach(seminar.lanes.sorted { $0.mic < $1.mic }, id: \.mic) { lane in
                 if seminar.wired {
-                    MeterRow(mode: lane.mode, mic: lane.mic, heard: lane.heard) { seminar.mics.state(lane.mic - 1) }
+                    MeterRow(mode: lane.mode, mic: lane.mic, name: seminar.inputNames[lane.mic - 1], heard: lane.heard) { seminar.mics.state(lane.mic - 1) }
                 } else {
                     buttonMeter(lane.mode)
                 }
@@ -124,6 +124,7 @@ struct InterfaceStatus: View {
 struct MeterRow: View {
     let mode: Mode
     let mic: Int?
+    var name: String? = nil                          // what the interface calls this input
     var heard = true                                 // false: nobody has spoken into it yet
     var mark: Float? = nil                           // dB: where a sentence starts, on the settings screen
     let read: () -> (level: Float, speaking: Bool)
@@ -131,26 +132,35 @@ struct MeterRow: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 0.1)) { _ in
             let now = read()
-            HStack(spacing: 10) {
-                Tag(text: (mic.map { "ไมค์ \($0) · " } ?? "") + (mode.speaksThai ? "ไทย → จีนกลาง" : "จีนกลาง → ไทย"),
-                    thai: mode.speaksThai, size: 12)
-                GeometryReader { space in
-                    Capsule().fill(Color.line)
-                    Capsule().fill(now.speaking ? (mode.speaksThai ? Color.th : Color.zh) : Color.muted)
-                        .frame(width: space.size.width * share(now.level))
-                    if let mark {
-                        Color.ink.frame(width: 2, height: 18)
-                            .offset(x: space.size.width * share(mark) - 1, y: -6)
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 10) {
+                    Tag(text: (mic.map { "ช่อง \($0) · " } ?? "") + (mode.speaksThai ? "ไทย → จีนกลาง" : "จีนกลาง → ไทย"),
+                        thai: mode.speaksThai, size: 12)
+                    GeometryReader { space in
+                        Capsule().fill(Color.line)
+                        Capsule().fill(now.speaking ? (mode.speaksThai ? Color.th : Color.zh) : Color.muted)
+                            .frame(width: space.size.width * share(now.level))
+                        if let mark {
+                            Color.ink.frame(width: 2, height: 18)
+                                .offset(x: space.size.width * share(mark) - 1, y: -6)
+                        }
                     }
+                    .frame(height: 6)
+                    .accessibilityHidden(true)
+                    Text(now.speaking ? "กำลังพูด" : (heard ? "รอ" : "ยังไม่ได้ยินเสียง"))
+                        .font(.system(size: 12, weight: now.speaking ? .bold : .regular))
+                        .foregroundStyle(now.speaking ? (mode.speaksThai ? Color.thText : Color.zhText) : (heard ? Color.muted : Color.warn))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .frame(width: mic == nil ? 56 : 92, alignment: .trailing)
                 }
-                .frame(height: 6)
-                .accessibilityHidden(true)
-                Text(now.speaking ? "กำลังพูด" : (heard ? "รอ" : "ยังไม่ได้ยินเสียง"))
-                    .font(.system(size: 12, weight: now.speaking ? .bold : .regular))
-                    .foregroundStyle(now.speaking ? (mode.speaksThai ? Color.thText : Color.zhText) : (heard ? Color.muted : Color.warn))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                    .frame(width: mic == nil ? 56 : 92, alignment: .trailing)
+                if let name {
+                    Text(name)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Color.muted)
+                        .lineLimit(1)
+                        .padding(.leading, 9)            // in line with the text of the label
+                }
             }
         }
     }
@@ -215,7 +225,7 @@ private struct LineCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack {
-                Tag(text: (line.mic.map { "ไมค์ \($0) · " } ?? "") + line.mode.rawValue, thai: thai, size: 11)
+                Tag(text: (line.mic.map { "ช่อง \($0) · " } ?? "") + line.mode.rawValue, thai: thai, size: 11)
                 Spacer()
                 if let step = line.step {
                     Text(step).font(.system(size: 11, weight: .bold)).foregroundStyle(thai ? Color.thText : Color.zhText)

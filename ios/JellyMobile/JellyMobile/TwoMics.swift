@@ -39,6 +39,13 @@ final class TwoMics: @unchecked Sendable {
         return (port.portName, session.maximumInputNumberOfChannels)
     }
 
+    /// What the interface calls inputs 1 and 2. Not the microphones: those only send sound.
+    static var inputNames: [String] {
+        let port = AVAudioSession.sharedInstance().currentRoute.inputs.first { $0.portType == .usbAudio }
+        let names = (port?.channels ?? []).map { $0.channelName }
+        return (0..<2).map { names.indices.contains($0) && !names[$0].isEmpty ? names[$0] : "ไมค์ \($0 + 1)" }
+    }
+
     /// Page A and the buttons go back to whatever input the system prefers.
     static func release() { try? AVAudioSession.sharedInstance().setPreferredInput(nil) }
 
